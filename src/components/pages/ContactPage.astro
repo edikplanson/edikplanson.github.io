@@ -25,6 +25,15 @@ const entries = [
     value: contact.phone,
     href: `tel:${contact.phone.replace(/\s/g, "")}`,
   },
+  ...(siteConfig.social.linkedin
+    ? [
+        {
+          label: "LinkedIn",
+          value: siteConfig.social.linkedin.replace(/^https?:\/\/(www\.)?/, ""),
+          href: siteConfig.social.linkedin,
+        },
+      ]
+    : []),
   { label: t("contact.address"), value: c.address, href: null },
 ];
 ---
@@ -32,49 +41,43 @@ const entries = [
 <Layout pageTitle={t("nav.contact")}>
   <PageHeading title={t("nav.contact")} subtitle={t("contact.subtitle")} />
 
-  <section class="p-8 sm:p-12 md:p-16 lg:px-24 lg:py-16">
-    <div class="max-w-3xl grid grid-cols-1 sm:grid-cols-2 gap-6">
+  <section class="wrap pb-16 sm:pb-24">
+    <dl>
       {
-        entries.map((entry, i) => (
-          <div
-            class="gutter bg-[var(--vs-bg-inset)] md:bg-[var(--vs-bg-inset)]/90 md:backdrop-blur-sm rounded-lg shadow-sm border border-[var(--vs-border)] p-5 md:p-6 pl-6 md:pl-7"
-            style={`--gutter-color: ${siteConfig.palette[i % siteConfig.palette.length]}`}
-          >
-            <p class="text-sm text-[var(--vs-fg-muted)] mb-2">{entry.label}</p>
-            {entry.href ? (
-              <a
-                href={entry.href}
-                class="text-base sm:text-lg font-medium break-words transition-opacity hover:opacity-70"
-                style={`color: ${siteConfig.palette[i % siteConfig.palette.length]}`}
-              >
-                {entry.value}
-              </a>
-            ) : (
-              <p class="text-base sm:text-lg font-medium text-gray-700">
-                {entry.value}
-              </p>
-            )}
+        entries.map((entry) => (
+          <div class="grid gap-1 border-b border-[var(--border)] py-5 md:grid-cols-[12rem_1fr] md:gap-12">
+            <dt class="meta">{entry.label}</dt>
+            <dd class="break-words text-[var(--fg)]">
+              {entry.href ? (
+                <a
+                  href={entry.href}
+                  class="link"
+                  {...(entry.href.startsWith("http")
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
+                >
+                  {entry.value}
+                </a>
+              ) : (
+                entry.value
+              )}
+            </dd>
           </div>
         ))
       }
-    </div>
+    </dl>
 
-    <div class="max-w-3xl mt-12">
-      <h2 class="text-xl font-bold text-[var(--vs-fg)] mb-4">
-        {t("contact.interests")}
-      </h2>
-      <div class="flex flex-wrap gap-3">
-        {
-          c.interests.map((interest, i) => (
-            <span
-              class="px-4 py-2 rounded border bg-[var(--vs-bg-inset)] text-sm sm:text-base"
-              style={`color: ${siteConfig.palette[i % siteConfig.palette.length]}; border-color: var(--vs-border)`}
-            >
-              {interest}
-            </span>
-          ))
-        }
-      </div>
-    </div>
+    {
+      c.interests.length > 0 && (
+        <div class="grid gap-4 py-10 md:grid-cols-[12rem_1fr] md:gap-12">
+          <h2 class="font-semibold text-[var(--fg)]">{t("contact.interests")}</h2>
+          <ul class="flex flex-wrap gap-2">
+            {c.interests.map((interest) => (
+              <li class="tag">{interest}</li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
   </section>
 </Layout>

@@ -2,14 +2,14 @@
 import Layout from "../../layouts/Layout.astro";
 import Hero from "../Hero.astro";
 import About from "../About.astro";
-import { siteConfig, getContent } from "../../config";
+import { getContent } from "../../config";
 import { getLangFromUrl, localizePath, useTranslations } from "../../i18n/utils";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const c = getContent(lang);
 
-const cards = [
+const sections = [
   {
     route: "/projects/",
     label: t("nav.projects"),
@@ -26,15 +26,9 @@ const cards = [
     label: t("nav.education"),
     text: t("home.education.text"),
   },
-  // Drops out of the grid when the press array is emptied.
+  // Drops out when the press array is emptied.
   ...(c.press?.length
-    ? [
-        {
-          route: "/press/",
-          label: t("nav.press"),
-          text: t("home.press.text"),
-        },
-      ]
+    ? [{ route: "/press/", label: t("nav.press"), text: t("home.press.text") }]
     : []),
 ];
 ---
@@ -42,28 +36,31 @@ const cards = [
 <Layout>
   <Hero />
   <About />
-  <section class="px-8 sm:px-12 md:px-16 lg:px-24 pb-16 md:pb-24">
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+  <section class="wrap pb-16 sm:pb-24">
+    <ul class="border-t border-[var(--border)]">
       {
-        cards.map((card, i) => (
-          <a
-            href={localizePath(card.route, lang)}
-            class="gutter group block p-6 pl-7 bg-[var(--vs-bg-inset)] md:bg-[var(--vs-bg-inset)]/90 md:backdrop-blur-sm rounded-lg border border-[var(--vs-border)] transition-all duration-300 hover:bg-[var(--vs-bg)] hover:border-[var(--vs-border-strong)] hover:-translate-y-1"
-            style={`--gutter-color: ${siteConfig.palette[i % siteConfig.palette.length]}`}
-          >
-            <h3
-              class="text-xl font-bold"
-              style={`color: ${siteConfig.palette[i % siteConfig.palette.length]}`}
+        sections.map((s) => (
+          <li class="border-b border-[var(--border)]">
+            <a
+              href={localizePath(s.route, lang)}
+              class="group grid grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1 py-5 md:grid-cols-[12rem_1fr_auto] md:gap-x-12"
             >
-              {card.label}
-              <span class="inline-block transition-transform duration-300 group-hover:translate-x-1">
-                {" →"}
+              <span class="font-medium text-[var(--fg)] group-hover:text-[var(--accent)] transition-colors">
+                {s.label}
               </span>
-            </h3>
-            <p class="mt-2 text-base text-[var(--vs-fg-body)]">{card.text}</p>
-          </a>
+              <span class="order-3 col-span-2 text-[var(--fg-muted)] md:order-none md:col-span-1">
+                {s.text}
+              </span>
+              <span
+                aria-hidden="true"
+                class="text-[var(--fg-muted)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--accent)]"
+              >
+                →
+              </span>
+            </a>
+          </li>
         ))
       }
-    </div>
+    </ul>
   </section>
 </Layout>

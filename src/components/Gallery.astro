@@ -17,14 +17,9 @@ interface Props {
   items?: MediaItem[];
   /** Used for alt text when a file has no caption. */
   label?: string;
-  accent?: string;
 }
 
-const {
-  folder = "",
-  label = "",
-  accent = "var(--vs-border-strong)",
-} = Astro.props;
+const { folder = "", label = "" } = Astro.props;
 const items = Astro.props.items ?? getMedia(folder);
 ---
 
@@ -37,8 +32,7 @@ const items = Astro.props.items ?? getMedia(folder);
       {items.map((item, i) => (
         <button
           type="button"
-          class="group/thumb relative block aspect-video overflow-hidden rounded-md border bg-[var(--vs-bg)] cursor-zoom-in transition-all duration-300 hover:border-[var(--thumb-accent)]"
-          style={`border-color: var(--vs-border); --thumb-accent: ${accent}`}
+          class="relative block aspect-video overflow-hidden rounded-md border border-[var(--border)] bg-[var(--bg-subtle)] cursor-zoom-in transition-opacity hover:opacity-85"
           data-lightbox-item
           data-src={item.src}
           data-kind={item.kind}
@@ -49,7 +43,7 @@ const items = Astro.props.items ?? getMedia(folder);
           {item.kind === "video" ? (
             <video
               src={item.src}
-              class="h-full w-full object-cover transition-transform duration-500 group-hover/thumb:scale-105"
+              class="h-full w-full object-cover"
               autoplay
               loop
               muted
@@ -63,7 +57,7 @@ const items = Astro.props.items ?? getMedia(folder);
               alt={item.caption || label}
               loading="lazy"
               decoding="async"
-              class="h-full w-full object-cover transition-transform duration-500 group-hover/thumb:scale-105"
+              class="h-full w-full object-cover"
             />
           )}
         </button>

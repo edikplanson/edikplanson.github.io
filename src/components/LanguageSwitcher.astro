@@ -1,5 +1,5 @@
 ---
-import { siteConfig, type Lang } from "../config";
+import { type Lang } from "../config";
 import { languages } from "../i18n/ui";
 import { getLangFromUrl, getRouteFromUrl, localizePath } from "../i18n/utils";
 
@@ -13,25 +13,23 @@ const entries = (Object.keys(languages) as Lang[]).map((code) => ({
 }));
 ---
 
-<div class="flex items-center gap-1 text-xs sm:text-sm">
+<div class="meta flex items-center gap-1.5">
   {
     entries.map((entry, index) => (
       <>
-        {index > 0 && <span class="text-gray-600">/</span>}
+        {index > 0 && <span aria-hidden="true">/</span>}
         <a
           href={entry.href}
           hreflang={entry.code}
           lang={entry.code}
           aria-label={entry.label}
           aria-current={entry.current ? "true" : undefined}
-          class={`px-2 py-2 rounded transition-colors ${
+          class:list={[
+            "uppercase transition-colors",
             entry.current
-              ? "font-medium text-[var(--vs-fg)] bg-[var(--vs-bg)] border border-[var(--vs-border-strong)]"
-              : "text-[var(--vs-fg-muted)] border border-transparent hover:text-[var(--vs-fg)]"
-          }`}
-          style={entry.current
-            ? `color: ${siteConfig.accentColor}`
-            : undefined}
+              ? "text-[var(--fg)] font-medium"
+              : "hover:text-[var(--fg)]",
+          ]}
         >
           {entry.short}
         </a>
