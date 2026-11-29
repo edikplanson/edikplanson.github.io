@@ -15,7 +15,6 @@ export const navItems = [
   { route: "/experience/", key: "nav.experience" },
   { route: "/education/", key: "nav.education" },
   { route: "/press/", key: "nav.press", requires: "press" },
-  { route: "/career/", key: "nav.career" },
   { route: "/contact/", key: "nav.contact" },
 ] as const;
 
@@ -27,7 +26,6 @@ export const ui = {
     "nav.experience": "Experience",
     "nav.education": "Education",
     "nav.press": "Press",
-    "nav.career": "Career",
     "nav.contact": "Contact",
 
     "hero.greeting": "Hello! 👋",
@@ -40,7 +38,6 @@ export const ui = {
     "home.experience.text": "Internships, collaborations and volunteering",
     "home.education.text": "BUT GEII, BIA and Baccalauréat",
     "home.press.text": "Media coverage and interviews",
-    "home.career.text": "LinkedIn and CV",
 
     "projects.subtitle":
       "The personal and university projects that built my skills, from a robotic hand to a life-size Wall-E animatronic.",
@@ -53,11 +50,6 @@ export const ui = {
     "press.subtitle":
       "Articles, interviews and media coverage about my projects.",
     "press.empty": "No coverage listed yet.",
-    "career.subtitle": "My LinkedIn profile, my CV in French and English, and where I want to work.",
-    "career.linkedin": "LinkedIn",
-    "career.linkedinView": "See my profile",
-    "career.mobility": "Mobility",
-    "career.pitch": "My elevator pitch",
     "press.read": "See the article",
     "contact.subtitle":
       "A question, an internship opportunity, or simply the urge to talk robotics? Write to me.",
@@ -85,7 +77,6 @@ export const ui = {
     "nav.experience": "Expérience",
     "nav.education": "Formation",
     "nav.press": "Presse",
-    "nav.career": "Carrière",
     "nav.contact": "Contact",
 
     "hero.greeting": "Bonjour ! 👋",
@@ -98,7 +89,6 @@ export const ui = {
     "home.experience.text": "Stages, collaborations et bénévolat",
     "home.education.text": "BUT GEII, BIA et baccalauréat",
     "home.press.text": "Retombées presse et interviews",
-    "home.career.text": "LinkedIn et CV",
 
     "projects.subtitle":
       "Les projets personnels et universitaires qui ont construit mes compétences, de la main robotique au Wall-E animatronique à taille réelle.",
@@ -111,11 +101,6 @@ export const ui = {
     "press.subtitle":
       "Articles, interviews et retombées presse à propos de mes projets.",
     "press.empty": "Aucune retombée presse pour le moment.",
-    "career.subtitle": "Mon profil LinkedIn, mon CV en français et en anglais, et où je veux travailler.",
-    "career.linkedin": "LinkedIn",
-    "career.linkedinView": "Voir mon profil",
-    "career.mobility": "Mobilité",
-    "career.pitch": "Mon elevator pitch",
     "press.read": "Voir l'article",
     "contact.subtitle":
       "Une question, une opportunité de stage ou simplement l'envie d'échanger sur la robotique ? Écrivez-moi.",

@@ -44,9 +44,9 @@ export const siteConfig = {
 export const content = {
   en: {
     title: "Maker & electrical engineering student",
-    /** What I'm looking for, shown on the home hero and the Career page. */
+    /** What I'm looking for, shown on the home hero. */
     lookingFor: "Looking for an internship in hardware robotics",
-    /** Where I want to work, shown in the Mobility section of the Career page. */
+    /** Where I want to work, currently not shown on the site. */
     mobility: {
       text: "Open to international mobility. My goal is to work abroad, in particular:",
       places: [
