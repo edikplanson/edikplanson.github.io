@@ -79,19 +79,6 @@ const hasProjects = c.projects && c.projects.length > 0;
                           label={project.name}
                           accent={accent}
                         />
-
-                        {project.skills && project.skills.length > 0 && (
-                          <div class="flex flex-wrap gap-1.5 sm:gap-2 pt-2">
-                            {project.skills.map((skill, si) => (
-                              <span
-                                class="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded border bg-[var(--vs-bg)] text-xs sm:text-sm transition-all duration-300"
-                                style={`color: ${siteConfig.palette[(index + si) % siteConfig.palette.length]}; border-color: var(--vs-border)`}
-                              >
-                                {skill}
-                              </span>
-                            ))}
-                          </div>
-                        )}
                       </div>
                     </div>
                   </div>
