@@ -34,14 +34,14 @@ The project follows a component-based architecture with all customization centra
 1. **Single Configuration File**: All content is managed through `src/config.ts` to make customization simple
 2. **Conditional Rendering**: Sections automatically hide if their data is removed from the config
 3. **Component Independence**: Each section is a self-contained component that reads from the config
-4. **Design tokens**: Colours (light + dark) and shared classes (`.wrap`, `.meta`, `.tag`, `.btn`, `.link`, `.dash-list`) live in `src/styles/global.css`; components use the CSS variables, not hard-coded colours
+4. **Design tokens**: Colours (dark theme) and shared classes (`.wrap`, `.display`, `.heading`, `.label`, `.chip`, `.btn`, `.link`, `.frame`, `.rule-list`) live in `src/styles/global.css`; components use the CSS variables, not hard-coded colours
 
 ## Important Implementation Details
 
 - The site uses Tailwind CSS v4 with the Vite plugin configuration
 - No linting or testing framework is currently configured
 - All components are in `.astro` format (not React/Vue/etc)
-- The project uses IBM Plex Sans (text) and IBM Plex Mono (dates/labels) loaded from Google Fonts
+- The project uses Archivo (variable width: `.display`/`.heading` use it expanded) and JetBrains Mono (`.label`) from Google Fonts
 - Social links in the config are all optional and will conditionally render
 
 ## Working with Components
@@ -49,7 +49,7 @@ The project follows a component-based architecture with all customization centra
 When modifying components:
 1. Components read directly from the imported `siteConfig` object
 2. Use Tailwind utility classes for styling
-3. Keep the sober editorial look: neutral colours, hairline rules, a single accent for links
+3. Keep the dark "engineering datasheet" look: graphite surfaces, hairline rules, mono labels, the orange `--signal` only in small doses; pictures go through `Figure.astro` (crop-mark frame)
 4. Use Tabler Icons for consistency with existing icons
 
 ## Configuration Structure

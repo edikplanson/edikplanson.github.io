@@ -1,6 +1,7 @@
 ---
 import { getContent } from "../config";
 import { getLangFromUrl } from "../i18n/utils";
+import { projectId } from "../lib/projects";
 import Gallery from "./Gallery.astro";
 
 const lang = getLangFromUrl(Astro.url);
@@ -10,49 +11,53 @@ const hasProjects = c.projects && c.projects.length > 0;
 
 {
   hasProjects && (
-    <section id="projects" class="wrap pb-16 sm:pb-24">
-      <ol>
-        {c.projects.map((project) => (
-          <li class="grid gap-3 border-b border-[var(--border)] py-10 sm:py-12 md:grid-cols-[12rem_1fr] md:gap-12">
-            <div class="meta space-y-0.5">
-              {project.dateRange && <p>{project.dateRange}</p>}
-              {project.type && <p>{project.type}</p>}
-            </div>
-
-            <div class="min-w-0 space-y-4">
-              <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[var(--fg)]">
-                {project.link ? (
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="hover:text-[var(--accent)] transition-colors"
-                  >
-                    {project.name} <span aria-hidden="true" class="text-[var(--fg-muted)]">↗</span>
-                  </a>
-                ) : (
-                  project.name
-                )}
-              </h2>
-
-              <p class="max-w-2xl leading-relaxed text-[var(--fg-body)]">
-                {project.description}
-              </p>
-
-              {/* Pictures come straight from public/media/<project.media>. */}
-              <Gallery folder={project.media ?? ""} label={project.name} />
-
-              {project.skills && project.skills.length > 0 && (
-                <ul class="flex flex-wrap gap-2 pt-1">
-                  {project.skills.map((skill) => (
-                    <li class="tag">{skill}</li>
-                  ))}
-                </ul>
+    <section id="projects" class="wrap pb-20 sm:pb-28">
+      {c.projects.map((project, index) => (
+        <article
+          id={projectId(project)}
+          class="scroll-mt-32 grid gap-x-12 gap-y-6 border-b border-[var(--border)] py-12 sm:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.55fr)] lg:grid-rows-[auto_1fr] lg:gap-x-16"
+        >
+          <header>
+            <p class="label">
+              <span class="num">P-{String(index + 1).padStart(2, "0")}</span>
+              {project.dateRange && <> · {project.dateRange}</>}
+              {project.type && <> · {project.type}</>}
+            </p>
+            <h2 class="heading mt-3 text-2xl sm:text-3xl lg:text-[2.1rem]">
+              {project.link ? (
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="transition-colors hover:text-[var(--signal)]"
+                >
+                  {project.name} <span aria-hidden="true" class="text-[var(--fg-muted)]">↗</span>
+                </a>
+              ) : (
+                project.name
               )}
-            </div>
-          </li>
-        ))}
-      </ol>
+            </h2>
+          </header>
+
+          {/* Pictures come straight from public/media/<project.media>. */}
+          <div class="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+            <Gallery folder={project.media ?? ""} label={project.name} />
+          </div>
+
+          <div class="min-w-0">
+            <p class="max-w-xl leading-relaxed text-[var(--fg-body)] sm:text-lg">
+              {project.description}
+            </p>
+            {project.skills && project.skills.length > 0 && (
+              <ul class="mt-6 flex flex-wrap gap-2">
+                {project.skills.map((skill) => (
+                  <li class="chip">{skill}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </article>
+      ))}
     </section>
   )
 }

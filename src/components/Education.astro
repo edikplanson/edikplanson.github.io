@@ -9,50 +9,49 @@ const hasEducation = c.education && c.education.length > 0;
 
 {
   hasEducation && (
-    <section id="education" class="wrap pb-16 sm:pb-24">
-      <ol>
-        {c.education.map((edu) => {
-          const logo = "logo" in edu ? (edu.logo as string) : undefined;
-          const logoCredit =
-            "logoCredit" in edu ? (edu.logoCredit as string) : undefined;
-          return (
-            <li class="grid gap-3 border-b border-[var(--border)] py-10 md:grid-cols-[12rem_1fr] md:gap-12">
-              <p class="meta">{edu.dateRange}</p>
+    <section id="education" class="wrap pb-20 sm:pb-28">
+      {c.education.map((edu, index) => {
+        const logo = "logo" in edu ? (edu.logo as string) : undefined;
+        const logoCredit =
+          "logoCredit" in edu ? (edu.logoCredit as string) : undefined;
+        return (
+          <article class="grid gap-x-12 gap-y-5 border-b border-[var(--border)] py-12 sm:py-14 md:grid-cols-[13rem_1fr] lg:gap-x-16">
+            <div class="label space-y-1">
+              <p class="num">D-{String(index + 1).padStart(2, "0")}</p>
+              <p class="!text-[var(--fg-body)]">{edu.dateRange}</p>
+            </div>
 
-              <div class="min-w-0">
-                <div class="flex items-center gap-4">
-                  {logo && (
-                    <img
-                      src={logo}
-                      alt=""
-                      title={logoCredit}
-                      loading="lazy"
-                      decoding="async"
-                      width="48"
-                      height="48"
-                      class="h-12 w-12 shrink-0 rounded-md border border-[var(--border)] bg-white object-cover"
-                    />
-                  )}
-                  <div class="min-w-0">
-                    <h2 class="text-lg sm:text-xl font-semibold tracking-tight text-[var(--fg)]">
-                      {edu.degree}
-                    </h2>
-                    <p class="text-[var(--fg-muted)]">{edu.school}</p>
-                  </div>
-                </div>
-
-                {edu.achievements.length > 0 && (
-                  <ul class="dash-list mt-5 max-w-2xl space-y-2 text-[var(--fg-body)]">
-                    {edu.achievements.map((achievement) => (
-                      <li>{achievement}</li>
-                    ))}
-                  </ul>
+            <div class="min-w-0">
+              <div class="flex items-center gap-4">
+                {logo && (
+                  <img
+                    src={logo}
+                    alt=""
+                    title={logoCredit}
+                    loading="lazy"
+                    decoding="async"
+                    width="56"
+                    height="56"
+                    class="h-12 w-12 sm:h-14 sm:w-14 shrink-0 border border-[var(--border-strong)] bg-white object-cover"
+                  />
                 )}
+                <div class="min-w-0">
+                  <h2 class="heading text-xl sm:text-2xl">{edu.degree}</h2>
+                  <p class="mt-1 text-[var(--fg-muted)]">{edu.school}</p>
+                </div>
               </div>
-            </li>
-          );
-        })}
-      </ol>
+
+              {edu.achievements.length > 0 && (
+                <ul class="rule-list mt-6 max-w-3xl space-y-2.5 text-[var(--fg-body)]">
+                  {edu.achievements.map((achievement) => (
+                    <li>{achievement}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </article>
+        );
+      })}
     </section>
   )
 }

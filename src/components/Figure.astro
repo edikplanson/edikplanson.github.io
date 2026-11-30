@@ -1,0 +1,105 @@
+---
+/**
+ * One framed picture or looping video with crop marks on its corners.
+ * Clicking it opens the shared <Lightbox /> (it carries the data-* the
+ * lightbox reads); pass `lightbox={false}` when it sits inside a link.
+ */
+import type { MediaItem } from "../lib/media";
+
+interface Props {
+  item: MediaItem;
+  /** Alt text / caption fallback. */
+  label?: string;
+  /** Tailwind aspect class, e.g. "aspect-[16/10]". */
+  aspect?: string;
+  class?: string;
+  lightbox?: boolean;
+  index?: number;
+  eager?: boolean;
+}
+
+const {
+  item,
+  label = "",
+  aspect = "aspect-[4/3]",
+  class: className = "w-full",
+  lightbox = true,
+  index,
+  eager = false,
+} = Astro.props;
+
+const caption = item.caption || label;
+const Tag = lightbox ? "button" : "div";
+const lightboxProps = lightbox
+  ? {
+      type: "button",
+      "data-lightbox-item": true,
+      "data-src": item.src,
+      "data-kind": item.kind,
+      "data-caption": caption,
+      "data-index": index,
+      "aria-label": caption,
+    }
+  : {};
+---
+
+<Tag
+  {...lightboxProps}
+  class:list={[
+    "frame border border-[var(--border)]",
+    aspect,
+    lightbox && "cursor-zoom-in",
+    className,
+  ]}
+>
+  <span class="marks" aria-hidden="true"></span>
+  <span class="block h-full w-full overflow-hidden">
+    {
+      item.kind === "video" ? (
+        <video
+          src={item.src}
+          class="frame-media"
+          autoplay
+          loop
+          muted
+          playsinline
+          preload="metadata"
+          aria-label={caption}
+          data-autoplay
+        />
+      ) : (
+        <img
+          src={item.src}
+          alt={caption}
+          loading={eager ? "eager" : "lazy"}
+          decoding="async"
+          class="frame-media"
+        />
+      )
+    }
+  </span>
+</Tag>
+
+<script>
+  // Looping clips only play while on screen: a dozen videos running
+  // at once for nothing is wasted battery on a phone.
+  const videos = document.querySelectorAll<HTMLVideoElement>("video[data-autoplay]");
+
+  if (videos.length > 0 && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const video = entry.target as HTMLVideoElement;
+          if (entry.isIntersecting) video.play().catch(() => {});
+          else video.pause();
+        }
+      },
+      { rootMargin: "200px" }
+    );
+
+    for (const video of videos) {
+      video.pause();
+      observer.observe(video);
+    }
+  }
+</script>

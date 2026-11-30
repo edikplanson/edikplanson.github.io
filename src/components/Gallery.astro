@@ -1,15 +1,16 @@
 ---
 /**
- * Thumbnail strip for one media folder under `public/media/`.
- * Renders nothing when the folder is missing or empty, so a project
- * without pictures looks exactly like before.
+ * Pictures for one media folder under `public/media/`.
+ * The first one is shown large, the rest as a strip: swipeable on
+ * phones, a grid from tablet up. Renders nothing for an empty folder.
  *
  *   <Gallery folder="projects/smart-car" label={project.name} />
  *   <Gallery items={[{ src, caption, kind: "image" }]} />
  *
- * Clicking a thumbnail opens the single <Lightbox /> living in the layout.
+ * Clicking a picture opens the single <Lightbox /> living in the layout.
  */
 import { getMedia, type MediaItem } from "../lib/media";
+import Figure from "./Figure.astro";
 
 interface Props {
   folder?: string;
@@ -17,77 +18,43 @@ interface Props {
   items?: MediaItem[];
   /** Used for alt text when a file has no caption. */
   label?: string;
+  /** Show the first picture large. */
+  feature?: boolean;
 }
 
-const { folder = "", label = "" } = Astro.props;
+const { folder = "", label = "", feature = true } = Astro.props;
 const items = Astro.props.items ?? getMedia(folder);
+const [first, ...rest] = items;
+const strip = feature ? rest : items;
 ---
 
 {
   items.length > 0 && (
-    <div
-      class="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3"
-      data-gallery={folder || true}
-    >
-      {items.map((item, i) => (
-        <button
-          type="button"
-          class="relative block aspect-video overflow-hidden rounded-md border border-[var(--border)] bg-[var(--bg-subtle)] cursor-zoom-in transition-opacity hover:opacity-85"
-          data-lightbox-item
-          data-src={item.src}
-          data-kind={item.kind}
-          data-caption={item.caption || label}
-          data-index={i}
-          aria-label={`${item.caption || label} — open`}
-        >
-          {item.kind === "video" ? (
-            <video
-              src={item.src}
-              class="h-full w-full object-cover"
-              autoplay
-              loop
-              muted
-              playsinline
-              preload="metadata"
-              aria-label={item.caption || label}
+    <div data-gallery={folder || true} class="space-y-4">
+      {feature && first && (
+        <figure>
+          <Figure item={first} label={label} aspect="aspect-[16/10]" index={0} />
+          <figcaption class="label mt-3 flex gap-3">
+            <span class="num">Fig. 01</span>
+            <span class="truncate">{first.caption || label}</span>
+          </figcaption>
+        </figure>
+      )}
+
+      {strip.length > 0 && (
+        <div class="snap-row sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:m-0 sm:p-0">
+          {strip.map((item, i) => (
+            <Figure
+              item={item}
+              label={label}
+              aspect="aspect-[4/3]"
+              index={feature ? i + 1 : i}
+              class="w-[68%] sm:w-full"
             />
-          ) : (
-            <img
-              src={item.src}
-              alt={item.caption || label}
-              loading="lazy"
-              decoding="async"
-              class="h-full w-full object-cover"
-            />
-          )}
-        </button>
-      ))}
+          ))}
+        </div>
+      )}
     </div>
   )
 }
 
-<script>
-  // Thumbnails loop like GIFs, but only while they are on screen —
-  // a dozen videos playing at once for nothing is wasted battery.
-  const videos = document.querySelectorAll<HTMLVideoElement>(
-    "[data-gallery] video"
-  );
-
-  if (videos.length > 0 && "IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          const video = entry.target as HTMLVideoElement;
-          if (entry.isIntersecting) video.play().catch(() => {});
-          else video.pause();
-        }
-      },
-      { rootMargin: "200px" }
-    );
-
-    for (const video of videos) {
-      video.pause();
-      observer.observe(video);
-    }
-  }
-</script>

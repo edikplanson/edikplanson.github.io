@@ -10,49 +10,60 @@ import {
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const c = getContent(lang);
+
+const [first, ...others] = siteConfig.name.split(" ");
+const last = others.join(" ");
 ---
 
-<section id="hero" class="wrap pt-16 sm:pt-24 pb-12 sm:pb-16">
-  <p class="meta">{c.title}</p>
+<section id="hero" class="relative isolate overflow-hidden">
+  <div aria-hidden="true" class="drafting-grid absolute inset-0 -z-10"></div>
 
-  <h1
-    class="mt-3 text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-[var(--fg)]"
-  >
-    {siteConfig.name}
-  </h1>
+  <div class="wrap pt-10 pb-14 sm:pt-16 sm:pb-20 lg:pt-20">
+    <p
+      class="label inline-flex items-center gap-3 border border-[var(--border-strong)] bg-[var(--bg)]/60 px-3 py-2 !text-[var(--fg)]"
+    >
+      <span class="led" aria-hidden="true"></span>
+      {t("hero.status")}
+    </p>
 
-  <p class="mt-5 max-w-2xl text-lg sm:text-xl text-[var(--fg-body)]">
-    {c.lookingFor}.
-  </p>
+    <h1 class="display mt-8 sm:mt-10 text-[clamp(3rem,13.5vw,9.5rem)]">
+      <span class="block">{first}</span>
+      {last && <span class="block">{last}</span>}
+    </h1>
 
-  <div class="mt-8 flex flex-wrap gap-3">
-    <a href={localizePath("/contact/", lang)} class="btn btn-primary">
-      {t("nav.contact")}
-    </a>
-    <a href={cvPath("both")} target="_blank" rel="noopener" class="btn">
-      {t("cv.label")} (PDF)
-    </a>
-    {
-      siteConfig.social.linkedin && (
-        <a
-          href={siteConfig.social.linkedin}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn"
-        >
-          LinkedIn ↗
-        </a>
-      )
-    }
+    <div class="mt-10 sm:mt-14 grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:items-end">
+      <div>
+        <p class="max-w-xl text-lg sm:text-xl leading-snug text-[var(--fg)]">
+          {c.title}.
+          <span class="text-[var(--fg-muted)]"> {c.lookingFor}.</span>
+        </p>
+
+        <div class="mt-8 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
+          <a href={localizePath("/projects/", lang)} class="btn btn-primary col-span-2 sm:col-span-1">
+            {t("nav.projects")} →
+          </a>
+          <a href={cvPath("both")} target="_blank" rel="noopener" class="btn">
+            {t("cv.label")} ↗
+          </a>
+          <a href={localizePath("/contact/", lang)} class="btn">
+            {t("nav.contact")}
+          </a>
+        </div>
+      </div>
+
+      <!-- Title block, as on an engineering drawing -->
+      <dl class="border border-[var(--border-strong)] bg-[var(--bg)]/70 text-sm">
+        {
+          c.facts.map((fact) => (
+            <div class="grid grid-cols-[7.5rem_1fr] border-b border-[var(--border)] last:border-b-0 sm:grid-cols-[9rem_1fr]">
+              <dt class="label border-r border-[var(--border)] px-3 py-3 sm:px-4">
+                {fact.label}
+              </dt>
+              <dd class="px-3 py-3 text-[var(--fg)] sm:px-4">{fact.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
   </div>
-
-  {
-    c.skills.length > 0 && (
-      <ul class="mt-10 flex flex-wrap gap-2">
-        {c.skills.map((skill) => (
-          <li class="tag">{skill}</li>
-        ))}
-      </ul>
-    )
-  }
 </section>

@@ -13,27 +13,24 @@ const entries = (Object.keys(languages) as Lang[]).map((code) => ({
 }));
 ---
 
-<div class="meta flex items-center gap-1.5">
+<div class="label flex items-center border border-[var(--border-strong)]">
   {
-    entries.map((entry, index) => (
-      <>
-        {index > 0 && <span aria-hidden="true">/</span>}
-        <a
-          href={entry.href}
-          hreflang={entry.code}
-          lang={entry.code}
-          aria-label={entry.label}
-          aria-current={entry.current ? "true" : undefined}
-          class:list={[
-            "uppercase transition-colors",
-            entry.current
-              ? "text-[var(--fg)] font-medium"
-              : "hover:text-[var(--fg)]",
-          ]}
-        >
-          {entry.short}
-        </a>
-      </>
+    entries.map((entry) => (
+      <a
+        href={entry.href}
+        hreflang={entry.code}
+        lang={entry.code}
+        aria-label={entry.label}
+        aria-current={entry.current ? "true" : undefined}
+        class:list={[
+          "flex h-8 min-w-9 items-center justify-center px-2 transition-colors",
+          entry.current
+            ? "bg-[var(--fg)] !text-[var(--bg)]"
+            : "hover:text-[var(--fg)]",
+        ]}
+      >
+        {entry.short}
+      </a>
     ))
   }
 </div>

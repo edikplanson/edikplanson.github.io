@@ -2,6 +2,7 @@
 import { siteConfig, getContent } from "../config";
 import { getLangFromUrl, useTranslations } from "../i18n/utils";
 import { getCover } from "../lib/media";
+import Figure from "./Figure.astro";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -11,35 +12,27 @@ const c = getContent(lang);
 const portrait = getCover("about");
 ---
 
-<section id="about" class="wrap">
-  <div class="grid gap-8 border-t border-[var(--border)] py-12 sm:py-16 md:grid-cols-[12rem_1fr] md:gap-12">
-    <h2 class="meta uppercase tracking-wider">{t("about.heading")}</h2>
+<section id="about" class="wrap py-16 sm:py-24">
+  <div class="grid gap-10 md:grid-cols-[minmax(0,18rem)_1fr] md:gap-14 lg:gap-20 md:items-start">
+    {
+      portrait && (
+        <figure class="max-w-[16rem] md:max-w-none">
+          <Figure item={{ ...portrait, caption: siteConfig.name }} aspect="aspect-[4/5]" />
+          <figcaption class="label mt-3">
+            <span class="num">Fig. 00</span> — {siteConfig.name}
+          </figcaption>
+        </figure>
+      )
+    }
 
-    <div class="flex flex-col sm:flex-row gap-8 sm:items-start">
-      {
-        portrait && (
-          <button
-            type="button"
-            class="block w-40 sm:w-48 shrink-0 overflow-hidden rounded-md border border-[var(--border)] bg-[var(--bg-subtle)] cursor-zoom-in"
-            data-lightbox-item
-            data-src={portrait.src}
-            data-kind={portrait.kind}
-            data-caption={siteConfig.name}
-            aria-label={siteConfig.name}
-          >
-            <img
-              src={portrait.src}
-              alt={siteConfig.name}
-              loading="lazy"
-              decoding="async"
-              class="aspect-[4/5] w-full object-cover"
-            />
-          </button>
-        )
-      }
-      <p class="max-w-2xl text-base sm:text-lg leading-relaxed text-[var(--fg-body)]">
+    <div>
+      <h2 class="label"><span class="num">—</span> {t("about.heading")}</h2>
+      <p class="mt-5 text-xl sm:text-2xl lg:text-[1.75rem] leading-[1.45] text-[var(--fg)] [font-stretch:105%]">
         {c.aboutMe}
       </p>
+      <ul class="mt-8 flex flex-wrap gap-2">
+        {c.skills.map((skill) => <li class="chip">{skill}</li>)}
+      </ul>
     </div>
   </div>
 </section>

@@ -8,59 +8,56 @@ const c = getContent(lang);
 const items = c.press ?? [];
 ---
 
-<section id="press" class="wrap pb-16 sm:pb-24">
+<section id="press" class="wrap pb-20 sm:pb-28">
   {
     items.length === 0 ? (
-      <p class="py-10 text-[var(--fg-muted)]">{t("press.empty")}</p>
+      <p class="py-12 text-[var(--fg-muted)]">{t("press.empty")}</p>
     ) : (
-      <ol>
-        {items.map((item) => (
-          <li class="grid gap-3 border-b border-[var(--border)] py-10 md:grid-cols-[12rem_1fr] md:gap-12">
-            <div class="meta space-y-0.5">
-              <p>{item.date}</p>
-              {item.format && <p>{item.format}</p>}
+      items.map((item, index) => (
+        <article class="grid gap-x-12 gap-y-5 border-b border-[var(--border)] py-12 sm:py-14 md:grid-cols-[13rem_1fr] lg:gap-x-16">
+          <div class="label space-y-1">
+            <p class="num">R-{String(index + 1).padStart(2, "0")}</p>
+            <p class="!text-[var(--fg-body)]">{item.date}</p>
+            {item.format && <p>{item.format}</p>}
+          </div>
+
+          <div class="min-w-0">
+            <div class="flex items-center gap-3">
+              {item.logo && (
+                <img
+                  src={item.logo}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  width="32"
+                  height="32"
+                  class="h-8 w-8 shrink-0 border border-[var(--border-strong)] bg-white object-contain p-0.5"
+                />
+              )}
+              <p class="label !text-[var(--fg-body)]">{item.outlet}</p>
             </div>
 
-            <div class="min-w-0">
-              <div class="flex items-center gap-3">
-                {item.logo && (
-                  <img
-                    src={item.logo}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    width="28"
-                    height="28"
-                    class="h-7 w-7 shrink-0 rounded border border-[var(--border)] bg-white object-contain p-0.5"
-                  />
-                )}
-                <p class="text-[var(--fg-muted)]">{item.outlet}</p>
-              </div>
+            <h2 class="heading mt-4 max-w-3xl text-xl sm:text-2xl">{item.title}</h2>
 
-              <h2 class="mt-2 text-lg sm:text-xl font-semibold tracking-tight text-[var(--fg)]">
-                {item.title}
-              </h2>
+            {item.excerpt && (
+              <blockquote class="mt-5 max-w-3xl border-l-2 border-[var(--signal)] pl-5 text-lg italic leading-relaxed text-[var(--fg-body)]">
+                {item.excerpt}
+              </blockquote>
+            )}
 
-              {item.excerpt && (
-                <blockquote class="mt-4 max-w-2xl border-l-2 border-[var(--border-strong)] pl-4 italic text-[var(--fg-body)]">
-                  {item.excerpt}
-                </blockquote>
-              )}
-
-              {item.link && (
-                <a
-                  href={item.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="link mt-4 inline-block text-[0.9375rem]"
-                >
-                  {t("press.read")} ↗
-                </a>
-              )}
-            </div>
-          </li>
-        ))}
-      </ol>
+            {item.link && (
+              <a
+                href={item.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn mt-6"
+              >
+                {t("press.read")} ↗
+              </a>
+            )}
+          </div>
+        </article>
+      ))
     )
   }
 </section>

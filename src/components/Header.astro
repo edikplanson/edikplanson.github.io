@@ -13,28 +13,34 @@ import {
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const currentRoute = getRouteFromUrl(Astro.url);
-const cvHref = cvPath("both");
 
 /* The name links home, so "Home" is not repeated in the menu. */
 const links = visibleNavItems(lang)
   .filter((item) => item.route !== "/")
-  .map((item) => ({ ...item, active: currentRoute === item.route }));
+  .map((item, i) => ({
+    ...item,
+    n: String(i + 1).padStart(2, "0"),
+    active: currentRoute === item.route,
+  }));
 ---
 
 <header
   id="header"
-  class="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--bg)]/90 backdrop-blur"
+  class="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-md"
 >
   <div class="wrap flex h-14 items-center gap-8">
     <a
       href={localizePath("/", lang)}
-      class="shrink-0 font-semibold tracking-tight text-[var(--fg)]"
+      class="flex shrink-0 items-center gap-2.5 text-[var(--fg)]"
     >
-      {siteConfig.name}
+      <span aria-hidden="true" class="block h-2.5 w-2.5 bg-[var(--signal)]"></span>
+      <span class="text-[0.95rem] font-bold uppercase tracking-tight [font-stretch:125%]">
+        {siteConfig.name}
+      </span>
     </a>
 
-    <nav class="hidden md:block" aria-label="Main">
-      <ul class="flex items-center gap-6 text-[0.9375rem]">
+    <nav class="hidden lg:block" aria-label="Main">
+      <ul class="flex items-center gap-7">
         {
           links.map((link) => (
             <li>
@@ -42,12 +48,11 @@ const links = visibleNavItems(lang)
                 href={localizePath(link.route, lang)}
                 aria-current={link.active ? "page" : undefined}
                 class:list={[
-                  "transition-colors",
-                  link.active
-                    ? "text-[var(--fg)] font-medium"
-                    : "text-[var(--fg-muted)] hover:text-[var(--fg)]",
+                  "label transition-colors hover:text-[var(--fg)]",
+                  link.active && "!text-[var(--fg)]",
                 ]}
               >
+                <span class:list={[link.active ? "num" : "opacity-50"]}>{link.n}</span>{" "}
                 {t(link.key)}
               </a>
             </li>
@@ -56,13 +61,13 @@ const links = visibleNavItems(lang)
       </ul>
     </nav>
 
-    <div class="ml-auto flex shrink-0 items-center gap-4">
+    <div class="ml-auto flex shrink-0 items-center gap-5">
       <a
-        href={cvHref}
+        href={cvPath("both")}
         target="_blank"
         rel="noopener"
         title={t("cv.openCurrent")}
-        class="text-[0.9375rem] font-medium text-[var(--fg)] transition-colors hover:text-[var(--accent)]"
+        class="label !text-[var(--fg)] transition-colors hover:!text-[var(--signal)]"
       >
         {t("cv.label")} ↗
       </a>
@@ -70,9 +75,9 @@ const links = visibleNavItems(lang)
     </div>
   </div>
 
-  <!-- Small screens: the menu sits on its own swipeable row. -->
-  <nav class="md:hidden border-t border-[var(--border)]" aria-label="Main">
-    <ul class="nav-row wrap flex gap-5 overflow-x-auto py-2.5 text-sm">
+  <!-- Phones and tablets: the menu is its own swipeable row. -->
+  <nav class="lg:hidden border-t border-[var(--border)]" aria-label="Main">
+    <ul class="nav-row wrap flex gap-6 overflow-x-auto">
       {
         links.map((link) => (
           <li class="shrink-0">
@@ -80,9 +85,10 @@ const links = visibleNavItems(lang)
               href={localizePath(link.route, lang)}
               aria-current={link.active ? "page" : undefined}
               class:list={[
+                "label flex h-11 items-center border-b-2 transition-colors",
                 link.active
-                  ? "text-[var(--fg)] font-medium"
-                  : "text-[var(--fg-muted)]",
+                  ? "!text-[var(--fg)] border-[var(--signal)]"
+                  : "border-transparent",
               ]}
             >
               {t(link.key)}
@@ -98,8 +104,18 @@ const links = visibleNavItems(lang)
   .nav-row {
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
+    /* Fade the right edge so the row reads as scrollable. */
+    mask-image: linear-gradient(to right, black calc(100% - 2.5rem), transparent);
+    -webkit-mask-image: linear-gradient(to right, black calc(100% - 2.5rem), transparent);
   }
   .nav-row::-webkit-scrollbar {
     display: none;
   }
 </style>
+
+<script>
+  // Keep the current tab in view on the phone menu.
+  document
+    .querySelector('.nav-row [aria-current="page"]')
+    ?.scrollIntoView({ block: "nearest", inline: "center" });
+</script>
