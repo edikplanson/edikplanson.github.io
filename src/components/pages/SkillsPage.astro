@@ -12,21 +12,18 @@ const c = getContent(lang);
 <Layout pageTitle={t("nav.skills")}>
   <PageHeading title={t("nav.skills")} subtitle={t("skills.subtitle")} />
 
-  <section class="wrap py-12 sm:py-16 pb-20 sm:pb-28">
-    <div class="grid gap-px border border-[var(--border)] bg-[var(--border)] md:grid-cols-2 lg:grid-cols-3">
-      {
-        c.featuredSkills.map((group, gi) => (
-          <div class="bg-[var(--bg)] p-6 sm:p-8">
-            <p class="label num">S-{String(gi + 1).padStart(2, "0")}</p>
-            <h2 class="heading mt-3 text-xl">{group.name}</h2>
-            <ul class="rule-list mt-5 space-y-2 text-[var(--fg-body)]">
-              {group.items.map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
-          </div>
-        ))
-      }
-    </div>
-  </section>
+  <div class="col pb-20">
+    {
+      c.featuredSkills.map((group) => (
+        <section class="pt-8">
+          <h2 class="serif text-xl sm:text-2xl">{group.name}</h2>
+          <ul class="bullets mt-3 space-y-1">
+            {group.items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
 </Layout>

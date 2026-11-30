@@ -30,13 +30,6 @@ export const content = {
     title: "Maker & electrical engineering student",
     /** What I'm looking for, shown on the home hero. */
     lookingFor: "Looking for an internship in hardware robotics",
-    /** Key facts, shown as a spec table on the home hero. */
-    facts: [
-      { label: "Based in", value: "Toulouse, France" },
-      { label: "School", value: "INP-ENSEEIHT" },
-      { label: "Focus", value: "Animatronics & robotics" },
-      { label: "Stack", value: "C/C++ · Python · CAD · PCB" },
-    ],
     /** Where I want to work, currently not shown on the site. */
     mobility: {
       text: "Open to international mobility. My goal is to work abroad, in particular:",
@@ -668,13 +661,6 @@ export const content = {
   fr: {
     title: "Maker & étudiant en génie électrique",
     lookingFor: "À la recherche d'un stage en robotique hardware",
-    /** Chiffres clés, affichés en fiche technique dans le hero. */
-    facts: [
-      { label: "Basé à", value: "Toulouse, France" },
-      { label: "École", value: "INP-ENSEEIHT" },
-      { label: "Domaine", value: "Animatronique & robotique" },
-      { label: "Outils", value: "C/C++ · Python · CAO · PCB" },
-    ],
     mobility: {
       text: "Ouvert à la mobilité internationale. Mon objectif : travailler à l'étranger, notamment :",
       places: [

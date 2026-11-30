@@ -2,7 +2,7 @@
 import Layout from "../../layouts/Layout.astro";
 import PageHeading from "../PageHeading.astro";
 import { siteConfig, getContent } from "../../config";
-import { cvPath, getLangFromUrl, useTranslations } from "../../i18n/utils";
+import { getLangFromUrl, useTranslations } from "../../i18n/utils";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -41,29 +41,16 @@ const entries = [
 <Layout pageTitle={t("nav.contact")}>
   <PageHeading title={t("nav.contact")} subtitle={t("contact.subtitle")} />
 
-  <section class="wrap py-12 sm:py-16">
-    <p class="heading max-w-3xl text-2xl sm:text-4xl">{t("contact.cta")}</p>
-    <div class="mt-8 flex flex-wrap gap-3">
-      <a href={`mailto:${contact.emailPerso}`} class="btn btn-primary">
-        {t("contact.emailPerso")} →
-      </a>
-      <a href={cvPath("both")} target="_blank" rel="noopener" class="btn">
-        {t("cv.label")} ↗
-      </a>
-    </div>
-  </section>
-
-  <section class="wrap pb-20 sm:pb-28">
-    <dl class="border-t border-[var(--border)]">
+  <div class="col pb-20">
+    <dl class="prose mt-4 space-y-4">
       {
         entries.map((entry) => (
-          <div class="grid gap-1 border-b border-[var(--border)] py-5 sm:grid-cols-[13rem_1fr] sm:gap-12">
-            <dt class="label">{entry.label}</dt>
-            <dd class="break-words text-base text-[var(--fg)] sm:text-lg">
+          <div>
+            <dt class="text-[0.95rem] text-[var(--fg-muted)]">{entry.label}</dt>
+            <dd class="break-words text-[var(--fg)]">
               {entry.href ? (
                 <a
                   href={entry.href}
-                  class="link"
                   {...(entry.href.startsWith("http")
                     ? { target: "_blank", rel: "noopener noreferrer" }
                     : {})}
@@ -77,18 +64,15 @@ const entries = [
           </div>
         ))
       }
-      {
-        c.interests.length > 0 && (
-          <div class="grid gap-3 py-5 sm:grid-cols-[13rem_1fr] sm:gap-12">
-            <dt class="label">{t("contact.interests")}</dt>
-            <dd class="flex flex-wrap gap-2">
-              {c.interests.map((interest) => (
-                <span class="chip">{interest}</span>
-              ))}
-            </dd>
-          </div>
-        )
-      }
     </dl>
-  </section>
+
+    {
+      c.interests.length > 0 && (
+        <section class="pt-10">
+          <h2 class="serif text-xl sm:text-2xl">{t("contact.interests")}</h2>
+          <p class="mt-2">{c.interests.join(", ")}.</p>
+        </section>
+      )
+    }
+  </div>
 </Layout>

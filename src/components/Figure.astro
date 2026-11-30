@@ -1,6 +1,6 @@
 ---
 /**
- * One framed picture or looping video with crop marks on its corners.
+ * One picture or looping video.
  * Clicking it opens the shared <Lightbox /> (it carries the data-* the
  * lightbox reads); pass `lightbox={false}` when it sits inside a link.
  */
@@ -46,19 +46,18 @@ const lightboxProps = lightbox
 <Tag
   {...lightboxProps}
   class:list={[
-    "frame border border-[var(--border)]",
+    "block overflow-hidden rounded-[3px] bg-[var(--bg-soft)]",
     aspect,
     lightbox && "cursor-zoom-in",
     className,
   ]}
 >
-  <span class="marks" aria-hidden="true"></span>
-  <span class="block h-full w-full overflow-hidden">
+  <span class="block h-full w-full">
     {
       item.kind === "video" ? (
         <video
           src={item.src}
-          class="frame-media"
+          class="h-full w-full object-cover"
           autoplay
           loop
           muted
@@ -73,7 +72,7 @@ const lightboxProps = lightbox
           alt={caption}
           loading={eager ? "eager" : "lazy"}
           decoding="async"
-          class="frame-media"
+          class="h-full w-full object-cover"
         />
       )
     }

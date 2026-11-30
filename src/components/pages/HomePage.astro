@@ -1,9 +1,8 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import Hero from "../Hero.astro";
-import About from "../About.astro";
 import Figure from "../Figure.astro";
-import { siteConfig, getContent } from "../../config";
+import { getContent } from "../../config";
 import { getLangFromUrl, localizePath, useTranslations } from "../../i18n/utils";
 import { getCover } from "../../lib/media";
 import { projectId } from "../../lib/projects";
@@ -12,111 +11,48 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const c = getContent(lang);
 
-/* The first three projects with a picture lead the page. */
+/* The first four projects that have a picture. */
 const selected = c.projects
-  .map((project, i) => ({
-    project,
-    n: String(i + 1).padStart(2, "0"),
-    cover: getCover(project.media ?? ""),
-  }))
+  .map((project) => ({ project, cover: getCover(project.media ?? "") }))
   .filter((p) => p.cover)
-  .slice(0, 3);
-
-const sections = [
-  {
-    route: "/projects/",
-    label: t("nav.projects"),
-    text: `${c.projects.length} ${t("home.projects.text")}`,
-  },
-  { route: "/skills/", label: t("nav.skills"), text: t("home.skills.text") },
-  {
-    route: "/experience/",
-    label: t("nav.experience"),
-    text: t("home.experience.text"),
-  },
-  {
-    route: "/education/",
-    label: t("nav.education"),
-    text: t("home.education.text"),
-  },
-  // Drops out when the press array is emptied.
-  ...(c.press?.length
-    ? [{ route: "/press/", label: t("nav.press"), text: t("home.press.text") }]
-    : []),
-  { route: "/contact/", label: t("nav.contact"), text: siteConfig.contact.emailPerso },
-];
+  .slice(0, 4);
 ---
 
 <Layout>
   <Hero />
 
-  <!-- Selected work: the pictures carry the page -->
-  <section class="wrap pt-4 pb-6">
-    <div class="flex items-end justify-between gap-4 border-b border-[var(--border)] pb-4">
-      <h2 class="heading text-2xl sm:text-3xl">{t("home.selected")}</h2>
-      <a href={localizePath("/projects/", lang)} class="label hover:!text-[var(--signal)] transition-colors whitespace-nowrap">
-        {t("home.allProjects")} →
-      </a>
-    </div>
+  <section class="pt-16 sm:pt-20 pb-20">
+    <div class="col"><h2 class="serif text-2xl sm:text-3xl">{t("home.selected")}</h2></div>
 
-    <div class="mt-8 grid gap-x-6 gap-y-10 sm:gap-y-12 md:grid-cols-2">
+    <div class="col-wide mt-8 grid gap-x-8 gap-y-12 sm:grid-cols-2">
       {
-        selected.map(({ project, n, cover }, i) => (
+        selected.map(({ project, cover }, i) => (
           <a
             href={`${localizePath("/projects/", lang)}#${projectId(project)}`}
-            class:list={["group block", i === 0 && "md:col-span-2"]}
+            class:list={["group block", i === 0 && "sm:col-span-2"]}
           >
             <Figure
               item={cover!}
               label={project.name}
               lightbox={false}
-              eager={i === 0}
-              aspect={i === 0 ? "aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9]" : "aspect-[4/3]"}
+              eager
+              aspect={i === 0 ? "aspect-[3/2] sm:aspect-[16/9]" : "aspect-[3/2]"}
             />
-            <div class="mt-4 flex items-start justify-between gap-4">
-              <div>
-                <p class="label">
-                  <span class="num">P-{n}</span> · {project.dateRange} · {project.type}
-                </p>
-                <h3 class="heading mt-2 text-xl sm:text-2xl transition-colors group-hover:text-[var(--signal)]">
-                  {project.name}
-                </h3>
-              </div>
-              <span aria-hidden="true" class="mt-6 text-xl text-[var(--fg-muted)] transition-all group-hover:translate-x-1 group-hover:text-[var(--signal)]">→</span>
-            </div>
+            <h3 class="serif mt-4 text-xl sm:text-2xl group-hover:underline underline-offset-4 decoration-1 decoration-[var(--fg-muted)]">
+              {project.name}
+            </h3>
+            <p class="mt-1 text-[0.95rem] text-[var(--fg-muted)]">
+              {project.dateRange}{project.type ? ` · ${project.type}` : ""}
+            </p>
           </a>
         ))
       }
     </div>
-  </section>
 
-  <About />
-
-  <!-- Index of the other pages -->
-  <section class="wrap pb-20 sm:pb-28">
-    <h2 class="label mb-4"><span class="num">—</span> {t("home.index")}</h2>
-    <ul class="border-t border-[var(--border)]">
-      {
-        sections.map((s, i) => (
-          <li class="border-b border-[var(--border)]">
-            <a
-              href={localizePath(s.route, lang)}
-              class="group grid grid-cols-[2.5rem_1fr_auto] items-center gap-x-3 py-5 sm:py-6 sm:grid-cols-[3.5rem_16rem_1fr_auto]"
-            >
-              <span class="label num">{String(i + 1).padStart(2, "0")}</span>
-              <span class="heading text-xl sm:text-2xl transition-colors group-hover:text-[var(--signal)]">
-                {s.label}
-              </span>
-              <span class="col-start-2 row-start-2 mt-1 text-sm text-[var(--fg-muted)] sm:col-start-auto sm:row-start-auto sm:mt-0 sm:text-base">
-                {s.text}
-              </span>
-              <span aria-hidden="true" class="col-start-3 row-start-1 text-[var(--fg-muted)] transition-all group-hover:translate-x-1 group-hover:text-[var(--signal)] sm:col-start-auto">
-                →
-              </span>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+    <p class="col mt-12">
+      <a href={localizePath("/projects/", lang)} class="prose-link">
+        {t("home.allProjects")} ({c.projects.length}) →
+      </a>
+    </p>
   </section>
 </Layout>

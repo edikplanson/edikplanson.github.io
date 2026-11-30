@@ -1,69 +1,44 @@
 ---
 import { siteConfig, getContent } from "../config";
-import {
-  cvPath,
-  getLangFromUrl,
-  localizePath,
-  useTranslations,
-} from "../i18n/utils";
+import { cvPath, getLangFromUrl, useTranslations } from "../i18n/utils";
+import { getCover } from "../lib/media";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const c = getContent(lang);
 
-const [first, ...others] = siteConfig.name.split(" ");
-const last = others.join(" ");
+/** Drop any picture into public/media/about/ to show a portrait here. */
+const portrait = getCover("about");
 ---
 
-<section id="hero" class="relative isolate overflow-hidden">
-  <div aria-hidden="true" class="drafting-grid absolute inset-0 -z-10"></div>
-
-  <div class="wrap pt-10 pb-14 sm:pt-16 sm:pb-20 lg:pt-20">
-    <p
-      class="label inline-flex items-center gap-3 border border-[var(--border-strong)] bg-[var(--bg)]/60 px-3 py-2 !text-[var(--fg)]"
-    >
-      <span class="led" aria-hidden="true"></span>
-      {t("hero.status")}
-    </p>
-
-    <h1 class="display mt-8 sm:mt-10 text-[clamp(3rem,13.5vw,9.5rem)]">
-      <span class="block">{first}</span>
-      {last && <span class="block">{last}</span>}
-    </h1>
-
-    <div class="mt-10 sm:mt-14 grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:items-end">
-      <div>
-        <p class="max-w-xl text-lg sm:text-xl leading-snug text-[var(--fg)]">
-          {c.title}.
-          <span class="text-[var(--fg-muted)]"> {c.lookingFor}.</span>
-        </p>
-
-        <div class="mt-8 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
-          <a href={localizePath("/projects/", lang)} class="btn btn-primary col-span-2 sm:col-span-1">
-            {t("nav.projects")} →
-          </a>
-          <a href={cvPath("both")} target="_blank" rel="noopener" class="btn">
-            {t("cv.label")} ↗
-          </a>
-          <a href={localizePath("/contact/", lang)} class="btn">
-            {t("nav.contact")}
-          </a>
-        </div>
-      </div>
-
-      <!-- Title block, as on an engineering drawing -->
-      <dl class="border border-[var(--border-strong)] bg-[var(--bg)]/70 text-sm">
-        {
-          c.facts.map((fact) => (
-            <div class="grid grid-cols-[7.5rem_1fr] border-b border-[var(--border)] last:border-b-0 sm:grid-cols-[9rem_1fr]">
-              <dt class="label border-r border-[var(--border)] px-3 py-3 sm:px-4">
-                {fact.label}
-              </dt>
-              <dd class="px-3 py-3 text-[var(--fg)] sm:px-4">{fact.value}</dd>
-            </div>
-          ))
-        }
-      </dl>
+<section class="col pt-10 sm:pt-14">
+  <div class="flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-8">
+    {
+      portrait && (
+        <img
+          src={portrait.src}
+          alt={siteConfig.name}
+          width="160"
+          height="200"
+          decoding="async"
+          class="w-28 sm:w-36 shrink-0 aspect-[4/5] rounded-[3px] object-cover bg-[var(--bg-soft)]"
+        />
+      )
+    }
+    <div class="prose space-y-4">
+      <p class="text-[var(--fg)] text-lg">{c.aboutMe}</p>
+      <p>
+        {c.lookingFor}.{" "}
+        <a href={`mailto:${siteConfig.social.email}`}>{siteConfig.social.email}</a>
+        {siteConfig.social.linkedin && (
+          <>
+            {" · "}
+            <a href={siteConfig.social.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </>
+        )}
+        {" · "}
+        <a href={cvPath("both")} target="_blank" rel="noopener">{t("cv.label")} (PDF)</a>
+      </p>
     </div>
   </div>
 </section>

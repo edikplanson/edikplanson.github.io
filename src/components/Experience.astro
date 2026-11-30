@@ -10,8 +10,8 @@ const hasExperience = c.experience && c.experience.length > 0;
 
 {
   hasExperience && (
-    <section id="experience" class="wrap pb-20 sm:pb-28">
-      {c.experience.map((exp, index) => {
+    <div class="pb-20">
+      {c.experience.map((exp) => {
         const logo = "logo" in exp ? (exp.logo as string) : undefined;
         const location =
           "location" in exp ? (exp.location as string) : undefined;
@@ -20,51 +20,48 @@ const hasExperience = c.experience && c.experience.length > 0;
             ? (exp.photos as { src: string; caption: string }[])
             : [];
         return (
-          <article class="grid gap-x-12 gap-y-5 border-b border-[var(--border)] py-12 sm:py-14 md:grid-cols-[13rem_1fr] lg:gap-x-16">
-            <div class="label space-y-1">
-              <p class="num">E-{String(index + 1).padStart(2, "0")}</p>
-              <p class="!text-[var(--fg-body)]">{exp.dateRange}</p>
-              {location && <p>{location}</p>}
-            </div>
-
-            <div class="min-w-0">
-              <div class="flex items-center gap-4">
+          <article class="pt-10 sm:pt-12">
+            <div class="col">
+              <div class="flex items-start gap-4">
                 {logo && (
                   <img
                     src={logo}
                     alt=""
                     loading="lazy"
                     decoding="async"
-                    width="56"
-                    height="56"
-                    class="h-12 w-12 sm:h-14 sm:w-14 shrink-0 border border-[var(--border-strong)] bg-white object-cover"
+                    width="44"
+                    height="44"
+                    class="mt-1 h-11 w-11 shrink-0 rounded-[3px] bg-white object-cover"
                   />
                 )}
                 <div class="min-w-0">
-                  <h2 class="heading text-xl sm:text-2xl">{exp.title}</h2>
-                  <p class="mt-1 text-[var(--fg-muted)]">{exp.company}</p>
+                  <h2 class="serif text-xl sm:text-2xl">{exp.title}</h2>
+                  <p class="text-[var(--fg)]">{exp.company}</p>
+                  <p class="text-[0.95rem] text-[var(--fg-muted)]">
+                    {exp.dateRange}{location ? ` · ${location}` : ""}
+                  </p>
                 </div>
               </div>
 
-              <ul class="rule-list mt-6 max-w-3xl space-y-2.5 text-[var(--fg-body)]">
+              <ul class="bullets mt-4 space-y-1.5">
                 {exp.bullets.map((bullet) => (
                   <li>{bullet}</li>
                 ))}
               </ul>
-
-              {photos.length > 0 && (
-                <div class="mt-8">
-                  <Gallery
-                    items={photos.map((p) => ({ ...p, kind: "image" as const }))}
-                    label={exp.company}
-                    feature={false}
-                  />
-                </div>
-              )}
             </div>
+
+            {photos.length > 0 && (
+              <div class="col mt-6">
+                <Gallery
+                  items={photos.map((p) => ({ ...p, kind: "image" as const }))}
+                  label={exp.company}
+                  feature={photos.length === 1}
+                />
+              </div>
+            )}
           </article>
         );
       })}
-    </section>
+    </div>
   )
 }

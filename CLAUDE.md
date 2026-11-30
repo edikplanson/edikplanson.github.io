@@ -34,14 +34,14 @@ The project follows a component-based architecture with all customization centra
 1. **Single Configuration File**: All content is managed through `src/config.ts` to make customization simple
 2. **Conditional Rendering**: Sections automatically hide if their data is removed from the config
 3. **Component Independence**: Each section is a self-contained component that reads from the config
-4. **Design tokens**: Colours (dark theme) and shared classes (`.wrap`, `.display`, `.heading`, `.label`, `.chip`, `.btn`, `.link`, `.frame`, `.rule-list`) live in `src/styles/global.css`; components use the CSS variables, not hard-coded colours
+4. **Design tokens**: colours and the few shared classes (`.col`, `.col-wide`, `.serif`, `.prose`, `.prose-link`, `.bullets`) live in `src/styles/global.css`
 
 ## Important Implementation Details
 
 - The site uses Tailwind CSS v4 with the Vite plugin configuration
 - No linting or testing framework is currently configured
 - All components are in `.astro` format (not React/Vue/etc)
-- The project uses Archivo (variable width: `.display`/`.heading` use it expanded) and JetBrains Mono (`.label`) from Google Fonts
+- Fonts: system UI stack for text, Newsreader (Google Fonts) for headings via the `.serif` class
 - Social links in the config are all optional and will conditionally render
 
 ## Working with Components
@@ -49,7 +49,7 @@ The project follows a component-based architecture with all customization centra
 When modifying components:
 1. Components read directly from the imported `siteConfig` object
 2. Use Tailwind utility classes for styling
-3. Keep the dark "engineering datasheet" look: graphite surfaces, hairline rules, mono labels, the orange `--signal` only in small doses; pictures go through `Figure.astro` (crop-mark frame)
+3. Keep it plain and personal: dark background, one left edge, first-person text, big photos without frames, no badges/numbering/mono labels/gimmicks; the only colour is the yellow `--link`
 4. Use Tabler Icons for consistency with existing icons
 
 ## Configuration Structure

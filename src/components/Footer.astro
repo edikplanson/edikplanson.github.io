@@ -1,65 +1,9 @@
 ---
-import { siteConfig, getContent } from "../config";
-import { getLangFromUrl, localizePath, useTranslations } from "../i18n/utils";
-
-const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
-const c = getContent(lang);
-
-const links = [
-  siteConfig.social.email && {
-    href: `mailto:${siteConfig.social.email}`,
-    label: "Email",
-  },
-  siteConfig.social.linkedin && {
-    href: siteConfig.social.linkedin,
-    label: "LinkedIn",
-  },
-  siteConfig.social.github && {
-    href: siteConfig.social.github,
-    label: "GitHub",
-  },
-  siteConfig.social.twitter && {
-    href: siteConfig.social.twitter,
-    label: "X",
-  },
-].filter(Boolean) as { href: string; label: string }[];
+import { siteConfig } from "../config";
 ---
 
-<footer class="border-t border-[var(--border)] bg-[var(--bg-sunken)]">
-  <div class="wrap py-12 sm:py-16">
-    <div class="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
-      <div>
-        <p class="heading text-2xl sm:text-3xl">{t("contact.cta")}</p>
-        <a
-          href={localizePath("/contact/", lang)}
-          class="label mt-4 inline-block !text-[var(--fg)] hover:!text-[var(--signal)] transition-colors"
-        >
-          {t("nav.contact")} →
-        </a>
-      </div>
-      <ul class="flex gap-6">
-        {
-          links.map((l) => (
-            <li>
-              <a
-                href={l.href}
-                {...(l.href.startsWith("mailto:")
-                  ? {}
-                  : { target: "_blank", rel: "noopener noreferrer" })}
-                class="label transition-colors hover:!text-[var(--fg)]"
-              >
-                {l.label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-
-    <div class="label mt-12 flex flex-col gap-2 border-t border-[var(--border)] pt-6 sm:flex-row sm:justify-between">
-      <p>© {new Date().getFullYear()} {siteConfig.name}</p>
-      <p>{c.facts[0]?.value}</p>
-    </div>
+<footer class="col-wide py-10 text-sm text-[var(--fg-muted)]">
+  <div class="border-t border-[var(--line)] pt-6">
+    © {new Date().getFullYear()} {siteConfig.name}
   </div>
 </footer>

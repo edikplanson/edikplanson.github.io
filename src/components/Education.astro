@@ -9,49 +9,43 @@ const hasEducation = c.education && c.education.length > 0;
 
 {
   hasEducation && (
-    <section id="education" class="wrap pb-20 sm:pb-28">
-      {c.education.map((edu, index) => {
+    <div class="col pb-20">
+      {c.education.map((edu) => {
         const logo = "logo" in edu ? (edu.logo as string) : undefined;
         const logoCredit =
           "logoCredit" in edu ? (edu.logoCredit as string) : undefined;
         return (
-          <article class="grid gap-x-12 gap-y-5 border-b border-[var(--border)] py-12 sm:py-14 md:grid-cols-[13rem_1fr] lg:gap-x-16">
-            <div class="label space-y-1">
-              <p class="num">D-{String(index + 1).padStart(2, "0")}</p>
-              <p class="!text-[var(--fg-body)]">{edu.dateRange}</p>
-            </div>
-
-            <div class="min-w-0">
-              <div class="flex items-center gap-4">
-                {logo && (
-                  <img
-                    src={logo}
-                    alt=""
-                    title={logoCredit}
-                    loading="lazy"
-                    decoding="async"
-                    width="56"
-                    height="56"
-                    class="h-12 w-12 sm:h-14 sm:w-14 shrink-0 border border-[var(--border-strong)] bg-white object-cover"
-                  />
-                )}
-                <div class="min-w-0">
-                  <h2 class="heading text-xl sm:text-2xl">{edu.degree}</h2>
-                  <p class="mt-1 text-[var(--fg-muted)]">{edu.school}</p>
-                </div>
-              </div>
-
-              {edu.achievements.length > 0 && (
-                <ul class="rule-list mt-6 max-w-3xl space-y-2.5 text-[var(--fg-body)]">
-                  {edu.achievements.map((achievement) => (
-                    <li>{achievement}</li>
-                  ))}
-                </ul>
+          <article class="pt-10 sm:pt-12">
+            <div class="flex items-start gap-4">
+              {logo && (
+                <img
+                  src={logo}
+                  alt=""
+                  title={logoCredit}
+                  loading="lazy"
+                  decoding="async"
+                  width="44"
+                  height="44"
+                  class="mt-1 h-11 w-11 shrink-0 rounded-[3px] bg-white object-cover"
+                />
               )}
+              <div class="min-w-0">
+                <h2 class="serif text-xl sm:text-2xl">{edu.degree}</h2>
+                <p class="text-[var(--fg)]">{edu.school}</p>
+                <p class="text-[0.95rem] text-[var(--fg-muted)]">{edu.dateRange}</p>
+              </div>
             </div>
+
+            {edu.achievements.length > 0 && (
+              <ul class="bullets mt-4 space-y-1.5">
+                {edu.achievements.map((achievement) => (
+                  <li>{achievement}</li>
+                ))}
+              </ul>
+            )}
           </article>
         );
       })}
-    </section>
+    </div>
   )
 }

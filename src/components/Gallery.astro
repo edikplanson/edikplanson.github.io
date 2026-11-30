@@ -1,8 +1,8 @@
 ---
 /**
- * Pictures for one media folder under `public/media/`.
- * The first one is shown large, the rest as a strip: swipeable on
- * phones, a grid from tablet up. Renders nothing for an empty folder.
+ * Pictures for one media folder under `public/media/`: the first one
+ * large, the rest two by two (three across on wide screens).
+ * Renders nothing for an empty folder.
  *
  *   <Gallery folder="projects/smart-car" label={project.name} />
  *   <Gallery items={[{ src, caption, kind: "image" }]} />
@@ -25,36 +25,22 @@ interface Props {
 const { folder = "", label = "", feature = true } = Astro.props;
 const items = Astro.props.items ?? getMedia(folder);
 const [first, ...rest] = items;
-const strip = feature ? rest : items;
+const grid = feature ? rest : items;
 ---
 
 {
   items.length > 0 && (
-    <div data-gallery={folder || true} class="space-y-4">
+    <div data-gallery={folder || true} class="space-y-2 sm:space-y-3">
       {feature && first && (
-        <figure>
-          <Figure item={first} label={label} aspect="aspect-[16/10]" index={0} />
-          <figcaption class="label mt-3 flex gap-3">
-            <span class="num">Fig. 01</span>
-            <span class="truncate">{first.caption || label}</span>
-          </figcaption>
-        </figure>
+        <Figure item={first} label={label} aspect="aspect-[3/2]" index={0} />
       )}
-
-      {strip.length > 0 && (
-        <div class="snap-row sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:m-0 sm:p-0">
-          {strip.map((item, i) => (
-            <Figure
-              item={item}
-              label={label}
-              aspect="aspect-[4/3]"
-              index={feature ? i + 1 : i}
-              class="w-[68%] sm:w-full"
-            />
+      {grid.length > 0 && (
+        <div class="grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-3">
+          {grid.map((item, i) => (
+            <Figure item={item} label={label} index={feature ? i + 1 : i} />
           ))}
         </div>
       )}
     </div>
   )
 }
-

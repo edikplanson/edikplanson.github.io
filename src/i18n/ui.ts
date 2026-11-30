@@ -30,12 +30,8 @@ export const ui = {
 
 
     "about.heading": "About",
-    "home.selected": "Selected work",
-    "home.allProjects": "All projects",
-    "home.index": "Index",
-    "hero.status": "Open to internships",
-    "contact.cta": "Let's build something that moves.",
-    "fig": "Fig.",
+    "home.selected": "Some projects",
+    "home.allProjects": "See all projects",
 
     "home.projects.text": "personal and university projects",
     "home.skills.text": "Technical, software and transferable",
@@ -85,12 +81,8 @@ export const ui = {
 
 
     "about.heading": "À propos",
-    "home.selected": "Projets phares",
-    "home.allProjects": "Tous les projets",
-    "home.index": "Sommaire",
-    "hero.status": "Disponible pour un stage",
-    "contact.cta": "Construisons quelque chose qui bouge.",
-    "fig": "Fig.",
+    "home.selected": "Quelques projets",
+    "home.allProjects": "Voir tous les projets",
 
     "home.projects.text": "projets personnels et universitaires",
     "home.skills.text": "Techniques, logicielles et transversales",

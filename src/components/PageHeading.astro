@@ -1,40 +1,13 @@
 ---
-import { siteConfig } from "../config";
-import { getLangFromUrl, getRouteFromUrl, visibleNavItems } from "../i18n/utils";
-
 interface Props {
   title: string;
   subtitle?: string;
 }
 
 const { title, subtitle } = Astro.props;
-
-/* Same numbering as the header menu ("Home" excluded). */
-const lang = getLangFromUrl(Astro.url);
-const route = getRouteFromUrl(Astro.url);
-const position = visibleNavItems(lang)
-  .filter((item) => item.route !== "/")
-  .findIndex((item) => item.route === route);
-const index = position >= 0 ? String(position + 1).padStart(2, "0") : undefined;
 ---
 
-<div class="relative isolate overflow-hidden">
-  <div aria-hidden="true" class="drafting-grid absolute inset-0 -z-10"></div>
-  <div class="wrap pt-14 sm:pt-20 pb-10 sm:pb-14">
-    <p class="label">
-      {index && <span class="num">№ {index}</span>}
-      <span class="opacity-60"> — {siteConfig.name}</span>
-    </p>
-    <h1 class="display mt-4 text-[clamp(2.4rem,9vw,5.5rem)] break-words">
-      {title}
-    </h1>
-    {
-      subtitle && (
-        <p class="mt-6 max-w-2xl text-base sm:text-lg text-[var(--fg-body)]">
-          {subtitle}
-        </p>
-      )
-    }
-  </div>
-  <div class="wrap"><div class="border-b border-[var(--border)]"></div></div>
+<div class="col pt-12 sm:pt-16 pb-6">
+  <h1 class="serif text-4xl sm:text-5xl">{title}</h1>
+  {subtitle && <p class="mt-4 text-[var(--fg-muted)]">{subtitle}</p>}
 </div>
