@@ -1,58 +1,69 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import Hero from "../Hero.astro";
-import Figure from "../Figure.astro";
-import { getContent } from "../../config";
+import About from "../About.astro";
+import { siteConfig, getContent } from "../../config";
 import { getLangFromUrl, localizePath, useTranslations } from "../../i18n/utils";
-import { getCover } from "../../lib/media";
-import { projectId } from "../../lib/projects";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const c = getContent(lang);
 
-/* The first four projects that have a picture. */
-const selected = c.projects
-  .map((project) => ({ project, cover: getCover(project.media ?? "") }))
-  .filter((p) => p.cover)
-  .slice(0, 4);
+const cards = [
+  {
+    route: "/projects/",
+    label: t("nav.projects"),
+    text: `${c.projects.length} ${t("home.projects.text")}`,
+  },
+  { route: "/skills/", label: t("nav.skills"), text: t("home.skills.text") },
+  {
+    route: "/experience/",
+    label: t("nav.experience"),
+    text: t("home.experience.text"),
+  },
+  {
+    route: "/education/",
+    label: t("nav.education"),
+    text: t("home.education.text"),
+  },
+  // Drops out of the grid when the press array is emptied.
+  ...(c.press?.length
+    ? [
+        {
+          route: "/press/",
+          label: t("nav.press"),
+          text: t("home.press.text"),
+        },
+      ]
+    : []),
+];
 ---
 
 <Layout>
   <Hero />
-
-  <section class="pt-16 sm:pt-20 pb-20">
-    <div class="col"><h2 class="serif text-2xl sm:text-3xl">{t("home.selected")}</h2></div>
-
-    <div class="col-wide mt-8 grid gap-x-8 gap-y-12 sm:grid-cols-2">
+  <About />
+  <section class="px-8 sm:px-12 md:px-16 lg:px-24 pb-16 md:pb-24">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
       {
-        selected.map(({ project, cover }, i) => (
+        cards.map((card, i) => (
           <a
-            href={`${localizePath("/projects/", lang)}#${projectId(project)}`}
-            class:list={["group block", i === 0 && "sm:col-span-2"]}
+            href={localizePath(card.route, lang)}
+            class="gutter group block p-6 pl-7 bg-[var(--vs-bg-inset)] md:bg-[var(--vs-bg-inset)]/90 md:backdrop-blur-sm rounded-lg border border-[var(--vs-border)] transition-all duration-300 hover:bg-[var(--vs-bg)] hover:border-[var(--vs-border-strong)] hover:-translate-y-1"
+            style={`--gutter-color: ${siteConfig.palette[i % siteConfig.palette.length]}`}
           >
-            <Figure
-              item={cover!}
-              label={project.name}
-              lightbox={false}
-              eager
-              aspect={i === 0 ? "aspect-[3/2] sm:aspect-[16/9]" : "aspect-[3/2]"}
-            />
-            <h3 class="serif mt-4 text-xl sm:text-2xl group-hover:underline underline-offset-4 decoration-1 decoration-[var(--fg-muted)]">
-              {project.name}
+            <h3
+              class="text-xl font-bold"
+              style={`color: ${siteConfig.palette[i % siteConfig.palette.length]}`}
+            >
+              {card.label}
+              <span class="inline-block transition-transform duration-300 group-hover:translate-x-1">
+                {" →"}
+              </span>
             </h3>
-            <p class="mt-1 text-[0.95rem] text-[var(--fg-muted)]">
-              {project.dateRange}{project.type ? ` · ${project.type}` : ""}
-            </p>
+            <p class="mt-2 text-base text-[var(--vs-fg-body)]">{card.text}</p>
           </a>
         ))
       }
     </div>
-
-    <p class="col mt-12">
-      <a href={localizePath("/projects/", lang)} class="prose-link">
-        {t("home.allProjects")} ({c.projects.length}) →
-      </a>
-    </p>
   </section>
 </Layout>

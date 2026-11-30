@@ -13,52 +13,89 @@ import {
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const currentRoute = getRouteFromUrl(Astro.url);
+const cvHref = cvPath("both");
 
-/* The name links home, so "Home" is not repeated in the menu. */
-const links = visibleNavItems(lang)
-  .filter((item) => item.route !== "/")
-  .map((item) => ({ ...item, active: currentRoute === item.route }));
+/* Each tab carries its own syntax colour, like file-type icons in a sidebar. */
+const tabs = visibleNavItems(lang).map((item, i) => ({
+  ...item,
+  color: siteConfig.palette[i % siteConfig.palette.length],
+  active: currentRoute === item.route,
+}));
 ---
 
-<header class="col-wide pt-6 pb-2 sm:pt-8">
-  <div class="flex items-baseline justify-between gap-4">
-    <a href={localizePath("/", lang)} class="serif text-xl sm:text-2xl">
-      {siteConfig.name}
-    </a>
-    <LanguageSwitcher />
-  </div>
-
-  <nav aria-label="Main" class="mt-3">
-    <ul class="flex flex-wrap gap-x-5 gap-y-1 text-[0.95rem]">
+<header
+  id="header"
+  class="fixed top-0 left-0 right-0 z-50 bg-[var(--vs-bg-subtle)]/95 backdrop-blur-sm border-b border-[var(--vs-border)]"
+>
+  <nav class="max-w-7xl mx-auto flex items-stretch">
+    <ul class="tab-strip flex flex-1 min-w-0 items-stretch flex-nowrap overflow-x-auto">
       {
-        links.map((link) => (
-          <li>
+        tabs.map((tab) => (
+          <li class="flex">
             <a
-              href={localizePath(link.route, lang)}
-              aria-current={link.active ? "page" : undefined}
-              class:list={[
-                "inline-block py-1 transition-colors",
-                link.active
-                  ? "text-[var(--fg)] underline underline-offset-[6px] decoration-[var(--fg-muted)]"
-                  : "text-[var(--fg-muted)] hover:text-[var(--fg)]",
-              ]}
+              href={localizePath(tab.route, lang)}
+              aria-current={tab.active ? "page" : undefined}
+              class={`group flex items-center gap-2 px-3 sm:px-4 py-3 text-xs sm:text-sm whitespace-nowrap border-r border-[var(--vs-border)] transition-colors ${
+                tab.active
+                  ? "bg-[var(--vs-bg)] text-[var(--vs-fg)] font-medium border-t-2"
+                  : "text-[var(--vs-fg-muted)] border-t-2 border-t-transparent hover:bg-[var(--vs-bg)]/60 hover:text-[var(--vs-fg)]"
+              }`}
+              style={tab.active ? `border-top-color: ${tab.color}` : undefined}
             >
-              {t(link.key)}
+              <span
+                aria-hidden="true"
+                class="w-2 h-2 rounded-full shrink-0 transition-opacity"
+                style={`background-color: ${tab.color}; opacity: ${tab.active ? 1 : 0.4}`}
+              />
+              {t(tab.key)}
             </a>
           </li>
         ))
       }
-      <li>
-        <a
-          href={cvPath("both")}
-          target="_blank"
-          rel="noopener"
-          title={t("cv.openCurrent")}
-          class="inline-block py-1 text-[var(--fg-muted)] transition-colors hover:text-[var(--fg)]"
-        >
-          {t("cv.label")}
-        </a>
-      </li>
     </ul>
+    <div
+      class="flex shrink-0 items-center gap-1 sm:gap-2 px-2 sm:px-4 border-l border-[var(--vs-border)]"
+    >
+      <a
+        href={cvHref}
+        target="_blank"
+        rel="noopener"
+        aria-label={t("cv.openCurrent")}
+        title={t("cv.openCurrent")}
+        class="flex items-center gap-1.5 px-2 py-2 rounded border border-[var(--vs-border-strong)] text-xs sm:text-sm text-[var(--vs-fg-muted)] transition-colors hover:text-[var(--vs-fg)] hover:bg-[var(--vs-bg)]"
+      >
+        <svg
+          aria-hidden="true"
+          class="w-3.5 h-3.5 shrink-0"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+          <path
+            d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"
+          />
+          <path d="M9 13h6" />
+          <path d="M9 17h3" />
+        </svg>
+        {t("cv.label")}
+      </a>
+      <LanguageSwitcher />
+    </div>
   </nav>
 </header>
+
+<style>
+  /* Hide the tab-strip scrollbar; the row is still swipeable. */
+  .tab-strip {
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+  .tab-strip::-webkit-scrollbar {
+    display: none;
+  }
+</style>

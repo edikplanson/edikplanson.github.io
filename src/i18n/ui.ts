@@ -28,10 +28,10 @@ export const ui = {
     "nav.press": "Press",
     "nav.contact": "Contact",
 
+    "hero.greeting": "Hello! 👋",
+    "hero.intro": "I'm",
 
     "about.heading": "About",
-    "home.selected": "Some projects",
-    "home.allProjects": "See all projects",
 
     "home.projects.text": "personal and university projects",
     "home.skills.text": "Technical, software and transferable",
@@ -79,10 +79,10 @@ export const ui = {
     "nav.press": "Presse",
     "nav.contact": "Contact",
 
+    "hero.greeting": "Bonjour ! 👋",
+    "hero.intro": "Je suis",
 
     "about.heading": "À propos",
-    "home.selected": "Quelques projets",
-    "home.allProjects": "Voir tous les projets",
 
     "home.projects.text": "projets personnels et universitaires",
     "home.skills.text": "Techniques, logicielles et transversales",

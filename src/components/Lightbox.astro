@@ -7,7 +7,7 @@
 
 <div
   id="lightbox"
-  class="fixed inset-0 z-50 hidden items-center justify-center bg-[#060607]/95 backdrop-blur-md p-4 sm:p-8"
+  class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-sm p-4 sm:p-8"
   role="dialog"
   aria-modal="true"
   aria-label="Media viewer"
@@ -15,7 +15,7 @@
   <button
     type="button"
     data-lb-close
-    class="absolute top-4 right-4 sm:top-6 sm:right-6 z-10 flex h-10 w-10 items-center justify-center border border-white/20 bg-black/60 text-white transition-colors rounded-full hover:bg-black/90"
+    class="absolute top-4 right-4 sm:top-6 sm:right-6 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-[var(--vs-border-strong)] bg-[var(--vs-bg-inset)] text-[var(--vs-fg)] transition-colors hover:bg-[var(--vs-bg)]"
     aria-label="Close"
   >
     <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -26,7 +26,7 @@
   <button
     type="button"
     data-lb-prev
-    class="absolute left-2 sm:left-6 z-10 flex h-11 w-11 items-center justify-center border border-white/20 bg-black/60 text-white transition-colors rounded-full hover:bg-black/90"
+    class="absolute left-2 sm:left-6 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-[var(--vs-border-strong)] bg-[var(--vs-bg-inset)] text-[var(--vs-fg)] transition-colors hover:bg-[var(--vs-bg)]"
     aria-label="Previous"
   >
     <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -37,7 +37,7 @@
   <button
     type="button"
     data-lb-next
-    class="absolute right-2 sm:right-6 z-10 flex h-11 w-11 items-center justify-center border border-white/20 bg-black/60 text-white transition-colors rounded-full hover:bg-black/90"
+    class="absolute right-2 sm:right-6 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-[var(--vs-border-strong)] bg-[var(--vs-bg-inset)] text-[var(--vs-fg)] transition-colors hover:bg-[var(--vs-bg)]"
     aria-label="Next"
   >
     <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -49,7 +49,7 @@
     <div data-lb-stage class="flex max-h-[80vh] items-center justify-center"></div>
     <figcaption
       data-lb-caption
-      class="text-center text-sm text-white/70"
+      class="text-center text-sm text-[var(--vs-fg-muted)]"
     >
     </figcaption>
   </figure>
@@ -84,7 +84,7 @@
             })
           : Object.assign(document.createElement("img"), { src, alt: text });
       if (media instanceof HTMLVideoElement) media.playsInline = true;
-      media.className = "max-h-[78vh] max-w-full object-contain border border-white/10";
+      media.className = "max-h-[80vh] max-w-full rounded-lg object-contain";
       stage.appendChild(media);
 
       caption.textContent =

@@ -1,51 +1,76 @@
 ---
-import { getContent } from "../config";
-import { getLangFromUrl } from "../i18n/utils";
+import { siteConfig, getContent } from "../config";
+import { getLangFromUrl, useTranslations } from "../i18n/utils";
 
 const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
 const c = getContent(lang);
 const hasEducation = c.education && c.education.length > 0;
 ---
 
 {
   hasEducation && (
-    <div class="col pb-20">
-      {c.education.map((edu) => {
-        const logo = "logo" in edu ? (edu.logo as string) : undefined;
-        const logoCredit =
-          "logoCredit" in edu ? (edu.logoCredit as string) : undefined;
-        return (
-          <article class="pt-10 sm:pt-12">
-            <div class="flex items-start gap-4">
-              {logo && (
-                <img
-                  src={logo}
-                  alt=""
-                  title={logoCredit}
-                  loading="lazy"
-                  decoding="async"
-                  width="44"
-                  height="44"
-                  class="mt-1 h-11 w-11 shrink-0 rounded-[3px] bg-white object-cover"
-                />
-              )}
-              <div class="min-w-0">
-                <h2 class="serif text-xl sm:text-2xl">{edu.degree}</h2>
-                <p class="text-[var(--fg)]">{edu.school}</p>
-                <p class="text-[0.95rem] text-[var(--fg-muted)]">{edu.dateRange}</p>
-              </div>
-            </div>
+    <section id="education" class="p-8 sm:p-12 md:p-16 lg:px-24 lg:py-16">
+      <div>
+        <div class="max-w-6xl">
+          <div>
+            <div class="space-y-8">
+              {c.education.map((edu, index) => {
+                const color =
+                  siteConfig.palette[index % siteConfig.palette.length];
+                const logo = "logo" in edu ? (edu.logo as string) : undefined;
+                const logoCredit =
+                  "logoCredit" in edu ? (edu.logoCredit as string) : undefined;
+                return (
+                <div
+                  class="gutter bg-[var(--vs-bg-inset)] md:bg-[var(--vs-bg-inset)]/90 md:backdrop-blur-sm rounded-lg shadow-sm border border-[var(--vs-border)] p-4 sm:p-5 md:p-6 pl-6 sm:pl-7 md:pl-8 hover:shadow-md transition-shadow duration-300"
+                  style={`--gutter-color: ${color}`}
+                >
+                  <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-6 mb-4">
+                    <div class="flex items-center gap-4 min-w-0">
+                      {logo && (
+                        <img
+                          src={logo}
+                          alt=""
+                          title={logoCredit}
+                          loading="lazy"
+                          decoding="async"
+                          width="96"
+                          height="64"
+                          class="w-20 h-14 sm:w-24 sm:h-16 shrink-0 rounded-lg object-cover ring-1 ring-[var(--vs-border)] shadow-sm"
+                        />
+                      )}
+                      <div class="min-w-0">
+                        <h3 class="text-lg sm:text-xl font-semibold text-[var(--vs-fg)]">
+                          {edu.degree}
+                        </h3>
+                        <p class="text-base sm:text-lg" style={`color: ${color}`}>
+                          {edu.school}
+                        </p>
+                      </div>
+                    </div>
+                    <span class="text-xs sm:text-sm text-[var(--vs-fg-muted)] mt-2 sm:mt-0 shrink-0 whitespace-nowrap">
+                      {edu.dateRange}
+                    </span>
+                  </div>
 
-            {edu.achievements.length > 0 && (
-              <ul class="bullets mt-4 space-y-1.5">
-                {edu.achievements.map((achievement) => (
-                  <li>{achievement}</li>
-                ))}
-              </ul>
-            )}
-          </article>
-        );
-      })}
-    </div>
+                  <ul class="space-y-2">
+                    {edu.achievements.map((achievement) => (
+                      <li class="flex items-start">
+                        <span class="inline-block w-1.5 h-1.5 rounded-full bg-gray-400 mt-2 mr-3 flex-shrink-0" />
+                        <span class="text-sm sm:text-base text-gray-600">
+                          {achievement}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   )
 }

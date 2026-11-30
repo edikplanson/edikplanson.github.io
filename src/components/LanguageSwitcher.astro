@@ -1,5 +1,5 @@
 ---
-import { type Lang } from "../config";
+import { siteConfig, type Lang } from "../config";
 import { languages } from "../i18n/ui";
 import { getLangFromUrl, getRouteFromUrl, localizePath } from "../i18n/utils";
 
@@ -13,26 +13,28 @@ const entries = (Object.keys(languages) as Lang[]).map((code) => ({
 }));
 ---
 
-<div class="flex items-center gap-2 text-sm text-[var(--fg-muted)]">
+<div class="flex items-center gap-1 text-xs sm:text-sm">
   {
     entries.map((entry, index) => (
       <>
-        {index > 0 && <span aria-hidden="true">·</span>}
-        {entry.current ? (
-          <span class="text-[var(--fg)]" lang={entry.code} aria-current="true">
-            {entry.short}
-          </span>
-        ) : (
-          <a
-            href={entry.href}
-            hreflang={entry.code}
-            lang={entry.code}
-            aria-label={entry.label}
-            class="py-1 hover:text-[var(--fg)]"
-          >
-            {entry.short}
-          </a>
-        )}
+        {index > 0 && <span class="text-gray-600">/</span>}
+        <a
+          href={entry.href}
+          hreflang={entry.code}
+          lang={entry.code}
+          aria-label={entry.label}
+          aria-current={entry.current ? "true" : undefined}
+          class={`px-2 py-2 rounded transition-colors ${
+            entry.current
+              ? "font-medium text-[var(--vs-fg)] bg-[var(--vs-bg)] border border-[var(--vs-border-strong)]"
+              : "text-[var(--vs-fg-muted)] border border-transparent hover:text-[var(--vs-fg)]"
+          }`}
+          style={entry.current
+            ? `color: ${siteConfig.accentColor}`
+            : undefined}
+        >
+          {entry.short}
+        </a>
       </>
     ))
   }

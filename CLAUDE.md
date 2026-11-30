@@ -34,14 +34,14 @@ The project follows a component-based architecture with all customization centra
 1. **Single Configuration File**: All content is managed through `src/config.ts` to make customization simple
 2. **Conditional Rendering**: Sections automatically hide if their data is removed from the config
 3. **Component Independence**: Each section is a self-contained component that reads from the config
-4. **Design tokens**: colours and the few shared classes (`.col`, `.col-wide`, `.serif`, `.prose`, `.prose-link`, `.bullets`) live in `src/styles/global.css`
+4. **Accent Color System**: Single `accentColor` in config propagates throughout the site via CSS custom properties
 
 ## Important Implementation Details
 
 - The site uses Tailwind CSS v4 with the Vite plugin configuration
 - No linting or testing framework is currently configured
 - All components are in `.astro` format (not React/Vue/etc)
-- Fonts: system UI stack for text, Newsreader (Google Fonts) for headings via the `.serif` class
+- The project uses IBM Plex Mono font loaded from Google Fonts
 - Social links in the config are all optional and will conditionally render
 
 ## Working with Components
@@ -49,13 +49,13 @@ The project follows a component-based architecture with all customization centra
 When modifying components:
 1. Components read directly from the imported `siteConfig` object
 2. Use Tailwind utility classes for styling
-3. Keep it plain and personal: dark background, one left edge, first-person text, big photos without frames, no badges/numbering/mono labels/gimmicks; the only colour is the yellow `--link`
+3. Maintain the existing monospace font aesthetic
 4. Use Tabler Icons for consistency with existing icons
 
 ## Configuration Structure
 
 The `src/config.ts` exports a `siteConfig` object with these sections:
-- Basic info: name, title, description
+- Basic info: name, title, description, accentColor
 - Social links: email, linkedin, twitter, github (all optional)
 - aboutMe: string
 - skills: string[]
