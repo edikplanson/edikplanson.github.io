@@ -7,7 +7,7 @@ export const siteConfig = {
   /** Principal accent. Kept calm: the syntax palette below does the colour work. */
   accentColor: "#4ec9b0",
   social: {
-    email: "edikpcontact@gmail.com",
+    email: "edik.planson@etu.toulouse-inp.fr",
     linkedin: "https://www.linkedin.com/in/edikplanson",
     twitter: "",
     github: "",
@@ -34,8 +34,7 @@ export const siteConfig = {
     both: "/cv/CV-Edik-Planson-EN-FR.pdf",
   },
   contact: {
-    emailPerso: "edikpcontact@gmail.com",
-    emailEcole: "edik.planson@etu.inp-n7.fr",
+    email: "edik.planson@etu.toulouse-inp.fr",
     phone: "+33 6 02 16 18 87",
     website: "https://edikplanson.wixsite.com/edikplanson",
   },

@@ -53,11 +53,10 @@ export const ui = {
     "contact.subtitle":
       "A question, an internship opportunity, or simply the urge to talk robotics? Write to me.",
 
-    "contact.emailPerso": "Personal email",
-    "contact.emailEcole": "School email",
+    "contact.email": "Email",
     "contact.phone": "Phone",
     "contact.address": "Address",
-    "contact.interests": "Interests",
+    "about.interests": "Interests",
 
     "cv.label": "CV",
     "cv.heading": "CV",
@@ -103,11 +102,10 @@ export const ui = {
     "contact.subtitle":
       "Une question, une opportunité de stage ou simplement l'envie d'échanger sur la robotique ? Écrivez-moi.",
 
-    "contact.emailPerso": "Email personnel",
-    "contact.emailEcole": "Email école",
+    "contact.email": "Email",
     "contact.phone": "Téléphone",
     "contact.address": "Adresse",
-    "contact.interests": "Centres d'intérêt",
+    "about.interests": "Centres d'intérêt",
 
     "cv.label": "CV",
     "cv.heading": "CV",

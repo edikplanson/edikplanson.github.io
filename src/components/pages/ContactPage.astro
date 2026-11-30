@@ -11,14 +11,9 @@ const { contact } = siteConfig;
 
 const entries = [
   {
-    label: t("contact.emailPerso"),
-    value: contact.emailPerso,
-    href: `mailto:${contact.emailPerso}`,
-  },
-  {
-    label: t("contact.emailEcole"),
-    value: contact.emailEcole,
-    href: `mailto:${contact.emailEcole}`,
+    label: t("contact.email"),
+    value: contact.email,
+    href: `mailto:${contact.email}`,
   },
   {
     label: t("contact.phone"),
@@ -59,22 +54,5 @@ const entries = [
       }
     </div>
 
-    <div class="max-w-3xl mt-12">
-      <h2 class="text-xl font-bold text-[var(--vs-fg)] mb-4">
-        {t("contact.interests")}
-      </h2>
-      <div class="flex flex-wrap gap-3">
-        {
-          c.interests.map((interest, i) => (
-            <span
-              class="px-4 py-2 rounded border bg-[var(--vs-bg-inset)] text-sm sm:text-base"
-              style={`color: ${siteConfig.palette[i % siteConfig.palette.length]}; border-color: var(--vs-border)`}
-            >
-              {interest}
-            </span>
-          ))
-        }
-      </div>
-    </div>
   </section>
 </Layout>

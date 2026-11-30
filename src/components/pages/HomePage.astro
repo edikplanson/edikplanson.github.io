@@ -42,6 +42,25 @@ const cards = [
 <Layout>
   <Hero />
   <About />
+  {
+    c.interests.length > 0 && (
+      <section class="px-8 sm:px-12 md:px-16 lg:px-24 pb-10 md:pb-12">
+        <h2 class="text-xl font-bold text-[var(--vs-fg)] mb-4">
+          {t("about.interests")}
+        </h2>
+        <div class="flex flex-wrap gap-3">
+          {c.interests.map((interest, i) => (
+            <span
+              class="px-4 py-2 rounded border bg-[var(--vs-bg-inset)] text-sm sm:text-base"
+              style={`color: ${siteConfig.palette[i % siteConfig.palette.length]}; border-color: var(--vs-border)`}
+            >
+              {interest}
+            </span>
+          ))}
+        </div>
+      </section>
+    )
+  }
   <section class="px-8 sm:px-12 md:px-16 lg:px-24 pb-16 md:pb-24">
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
       {
