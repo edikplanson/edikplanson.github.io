@@ -20,15 +20,15 @@
   --vs-fg-muted: #858585;
 
   /* Syntax tokens — the accent set (Dark+) */
-  --vs-comment: #6a9955;
-  --vs-keyword: #569cd6;
-  --vs-control: #c586c0;
-  --vs-string: #ce9178;
-  --vs-function: #dcdcaa;
-  --vs-type: #4ec9b0;
-  --vs-variable: #9cdcfe;
-  --vs-number: #b5cea8;
-  --vs-constant: #4fc1ff;
+  --vs-comment: #ffffff;
+  --vs-keyword: #ffffff;
+  --vs-control: #ffffff;
+  --vs-string: #ffffff;
+  --vs-function: #ffffff;
+  --vs-type: #ffffff;
+  --vs-variable: #ffffff;
+  --vs-number: #ffffff;
+  --vs-constant: #ffffff;
 
   --accent: var(--vs-type);
 }
@@ -60,14 +60,14 @@ html {
 
 body {
   font-family: var(--font-mono);
-  background-color: transparent; /* the web canvas shows through */
+  background-color: var(--vs-bg);
   color: var(--vs-fg-body);
   font-feature-settings: "liga" 1, "calt" 1;
 }
 
 ::selection {
-  background-color: #264f78; /* VSCode dark selection */
-  color: #ffffff;
+  background-color: #ffffff;
+  color: #1e1e1e;
 }
 
 .shadow-sm,

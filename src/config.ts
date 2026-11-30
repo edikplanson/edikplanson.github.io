@@ -4,8 +4,8 @@
  */
 export const siteConfig = {
   name: "Edik Planson",
-  /** Principal accent. Kept calm: the syntax palette below does the colour work. */
-  accentColor: "#4ec9b0",
+  /** Principal accent: plain white. */
+  accentColor: "#ffffff",
   social: {
     email: "edikpcontact@gmail.com",
     linkedin: "https://www.linkedin.com/in/edikplanson",
@@ -13,19 +13,10 @@ export const siteConfig = {
     github: "",
   },
   /**
-   * VSCode "Dark+" syntax tokens, used as rotating accents so a page is
-   * not a single colour. Order matters: sections step through it.
+   * Accent colours that sections rotate through. All white for now;
+   * put the VSCode syntax colours back here to recolour the site.
    */
-  palette: [
-    "#4ec9b0", // type
-    "#c586c0", // control
-    "#dcdcaa", // function
-    "#569cd6", // keyword
-    "#ce9178", // string
-    "#b5cea8", // number
-    "#9cdcfe", // variable
-    "#4fc1ff", // constant
-  ],
+  palette: ["#ffffff"],
   /** LaTeX CVs, exported to PDF and served from `public/cv/`. */
   cv: {
     en: "/cv/CV-Edik-Planson-EN.pdf",
