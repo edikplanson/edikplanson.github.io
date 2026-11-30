@@ -20,15 +20,15 @@
   --vs-fg-muted: #858585;
 
   /* Syntax tokens — the accent set (Dark+) */
-  --vs-comment: #ffffff;
-  --vs-keyword: #ffffff;
-  --vs-control: #ffffff;
-  --vs-string: #ffffff;
-  --vs-function: #ffffff;
-  --vs-type: #ffffff;
-  --vs-variable: #ffffff;
-  --vs-number: #ffffff;
-  --vs-constant: #ffffff;
+  --vs-comment: #6a9955;
+  --vs-keyword: #569cd6;
+  --vs-control: #c586c0;
+  --vs-string: #ce9178;
+  --vs-function: #dcdcaa;
+  --vs-type: #4ec9b0;
+  --vs-variable: #9cdcfe;
+  --vs-number: #b5cea8;
+  --vs-constant: #4fc1ff;
 
   --accent: var(--vs-type);
 }
@@ -66,8 +66,8 @@ body {
 }
 
 ::selection {
-  background-color: #ffffff;
-  color: #1e1e1e;
+  background-color: #264f78; /* VSCode dark selection */
+  color: #ffffff;
 }
 
 .shadow-sm,
@@ -80,9 +80,6 @@ body {
 
 .tok-comment {
   color: var(--vs-comment);
-}
-.tok-comment::before {
-  content: "// ";
 }
 
 /* Left gutter rule, like a code-fold margin. */

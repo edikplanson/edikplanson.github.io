@@ -28,7 +28,6 @@ export const ui = {
     "nav.press": "Press",
     "nav.contact": "Contact",
 
-    "hero.greeting": "Hello! 👋",
     "hero.intro": "I'm",
 
     "about.heading": "About",
@@ -79,7 +78,6 @@ export const ui = {
     "nav.press": "Presse",
     "nav.contact": "Contact",
 
-    "hero.greeting": "Bonjour ! 👋",
     "hero.intro": "Je suis",
 
     "about.heading": "À propos",
